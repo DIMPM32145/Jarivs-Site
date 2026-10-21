@@ -376,462 +376,122 @@ function runCommand(cmd) {
 }
 
 
-// 5. Pricing Toggles
-let isAnnual = false;
+// ==========================================================================
+// 5. AEROSPACE SPECIMEN TAG: HIGH-PRECISION POINTER TILT & SPECULAR GLARE
+// ==========================================================================
+function initSpecimenPointerTracking() {
+    const stage = document.getElementById('specimen-stage');
+    const card = document.getElementById('pioneer-specimen');
+    if (!stage || !card) return;
 
-function toggleBilling() {
-    // No-op: Billing toggle removed in favor of lifetime licensing.
-}
+    // Accessibility & Hardware Constraints Guard:
+    // 1. Reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // 2. Fine pointer / hover capable hardware (desktop mouse / trackpad)
+    const hasFineHoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-function updatePricingCards() {
-    // No-op: Fixed lifetime price.
-}
-
-
-// 6. Stripe/PayPal Checkout Simulator & Gateway Integrations
-const checkoutModal = document.getElementById('checkout-modal');
-const selectedPlanName = document.getElementById('selected-plan-name');
-const summarySubtotal = document.getElementById('summary-subtotal');
-const summaryDiscountRow = document.getElementById('summary-discount-row');
-const summaryDiscount = document.getElementById('summary-discount');
-const summaryTotal = document.getElementById('summary-total');
-
-const tabCardBtn = document.getElementById('btn-tab-card');
-const tabPaypalBtn = document.getElementById('btn-tab-paypal');
-const paypalSection = document.getElementById('payment-paypal-section');
-const cardSection = document.getElementById('payment-card-section');
-
-const processingOverlay = document.getElementById('processing-overlay');
-const processingStep = document.getElementById('processing-step');
-const successOverlay = document.getElementById('success-overlay');
-
-let currentActivePlan = 'Pro Edition';
-
-// Gateway Configurations State
-let gatewayConfig = {
-    stripe_publishable_key: "",
-    paypal_client_id: "",
-    mode: "sandbox"
-};
-
-let stripeInstance = null;
-let stripeCardElement = null;
-let paypalButtonsInstance = null;
-
-// Fetch Gateway Configuration on Load
-async function loadGatewayConfig() {
-    try {
-        const response = await fetch('gateway_config.json');
-        if (response.ok) {
-            gatewayConfig = await response.json();
-            console.log("J.A.R.V.I.S. Gateway Config Loaded:", gatewayConfig);
-        }
-    } catch (err) {
-        console.warn("Failed to load gateway_config.json, defaulting to sandbox:", err);
+    if (prefersReducedMotion.matches || !hasFineHoverPointer.matches) {
+        return; // Retain static, accessible state
     }
-    initializeGatewayUI();
-}
 
-function initializeGatewayUI() {
-    const isLive = gatewayConfig.mode === "production" && 
-                   (gatewayConfig.stripe_publishable_key || gatewayConfig.paypal_client_id);
-    
-    const badge = document.getElementById('pay-mode-badge');
-    if (badge) {
-        if (isLive) {
-            badge.textContent = "🟢 LIVE GATEWAY ACTIVE";
-            badge.className = "payment-mode-badge live";
+    const MAX_TILT = 5.5; // Strictly capped at ±5.5° as approved by Design Council
+    let isHovering = false;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let targetGlareX = 50;
+    let targetGlareY = 50;
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let currentGlareX = 50;
+    let currentGlareY = 50;
+    let rafId = null;
+
+    function updateTransform() {
+        const lerpFactor = 0.15;
+        currentTiltX += (targetTiltX - currentTiltX) * lerpFactor;
+        currentTiltY += (targetTiltY - currentTiltY) * lerpFactor;
+        currentGlareX += (targetGlareX - currentGlareX) * lerpFactor;
+        currentGlareY += (targetGlareY - currentGlareY) * lerpFactor;
+
+        card.style.setProperty('--tilt-x', `${currentTiltX.toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${currentTiltY.toFixed(2)}deg`);
+        card.style.setProperty('--glare-x', `${currentGlareX.toFixed(1)}%`);
+        card.style.setProperty('--glare-y', `${currentGlareY.toFixed(1)}%`);
+
+        const isSettled = !isHovering &&
+            Math.abs(currentTiltX) < 0.02 &&
+            Math.abs(currentTiltY) < 0.02 &&
+            Math.abs(currentGlareX - 50) < 0.1 &&
+            Math.abs(currentGlareY - 50) < 0.1;
+
+        if (!isSettled) {
+            rafId = requestAnimationFrame(updateTransform);
         } else {
-            badge.textContent = "🔒 SANDBOX ACTIVE";
-            badge.className = "payment-mode-badge sandbox";
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+            card.style.setProperty('--glare-x', '50%');
+            card.style.setProperty('--glare-y', '50%');
+            rafId = null;
         }
     }
-    
-    if (isLive) {
-        if (gatewayConfig.stripe_publishable_key) {
-            loadStripeSDK(gatewayConfig.stripe_publishable_key);
+
+    function onPointerMove(e) {
+        const rect = card.getBoundingClientRect();
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+
+        const xPos = ((clientX - rect.left) / rect.width) * 2 - 1;
+        const yPos = ((clientY - rect.top) / rect.height) * 2 - 1;
+
+        const boundedX = Math.max(-1, Math.min(1, xPos));
+        const boundedY = Math.max(-1, Math.min(1, yPos));
+
+        targetTiltX = -boundedY * MAX_TILT;
+        targetTiltY = boundedX * MAX_TILT;
+
+        targetGlareX = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        targetGlareY = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateTransform);
         }
-        if (gatewayConfig.paypal_client_id) {
-            loadPayPalSDK(gatewayConfig.paypal_client_id);
+    }
+
+    function onPointerEnter() {
+        isHovering = true;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateTransform);
         }
-    } else {
-        // Force fallback elements in sandbox
-        document.getElementById('stripe-card-mount').style.display = 'none';
-        document.getElementById('payment-card-section').style.display = 'block';
-        document.getElementById('paypal-mock-btn').style.display = 'block';
-        document.getElementById('paypal-button-container').style.display = 'none';
     }
-}
 
-// Dynamically load Stripe Elements SDK
-function loadStripeSDK(publishableKey) {
-    if (window.Stripe) {
-        setupStripeElements(publishableKey);
-        return;
-    }
-    const script = document.createElement('script');
-    script.src = "https://js.stripe.com/v3/";
-    script.onload = () => setupStripeElements(publishableKey);
-    document.head.appendChild(script);
-}
-
-function setupStripeElements(publishableKey) {
-    try {
-        stripeInstance = Stripe(publishableKey);
-        const elements = stripeInstance.elements();
-        
-        document.getElementById('stripe-card-mount').style.display = 'block';
-        document.getElementById('payment-card-section').style.display = 'none';
-        
-        stripeCardElement = elements.create('card', {
-            style: {
-                base: {
-                    color: '#f3f4f6',
-                    fontFamily: '"Outfit", sans-serif',
-                    fontSmoothing: 'antialiased',
-                    fontSize: '15px',
-                    '::placeholder': {
-                        color: '#4b5563'
-                    }
-                },
-                invalid: {
-                    color: '#ef4444',
-                    iconColor: '#ef4444'
-                }
-            }
-        });
-        stripeCardElement.mount('#stripe-card-mount');
-    } catch (err) {
-        console.error("Stripe initialization failed, reverting to sandbox input:", err);
-        document.getElementById('stripe-card-mount').style.display = 'none';
-        document.getElementById('payment-card-section').style.display = 'block';
-    }
-}
-
-// Dynamically load PayPal Buttons SDK
-function loadPayPalSDK(clientId) {
-    if (document.getElementById('paypal-sdk-script')) return;
-    
-    const script = document.createElement('script');
-    script.id = 'paypal-sdk-script';
-    script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=USD`;
-    script.onload = () => setupPayPalButtons();
-    document.head.appendChild(script);
-}
-
-function setupPayPalButtons() {
-    try {
-        if (!window.paypal) return;
-        
-        document.getElementById('paypal-mock-btn').style.display = 'none';
-        document.getElementById('paypal-button-container').style.display = 'block';
-        
-        window.paypal.Buttons({
-            createOrder: function(data, actions) {
-                let basePrice = currentActivePlan === 'Pro Edition' ? 49 : 0;
-                let finalPrice = basePrice;
-                return actions.order.create({
-                    purchase_units: [{
-                        description: `J.A.R.V.I.S. ${currentActivePlan} License`,
-                        amount: {
-                            currency_code: 'USD',
-                            value: finalPrice.toFixed(2)
-                        }
-                    }]
-                });
-            },
-            onApprove: function(data, actions) {
-                return actions.order.capture().then(function(details) {
-                    showSuccessScreen();
-                });
-            },
-            onError: function(err) {
-                console.error("PayPal Error:", err);
-                alert("PayPal Transaction failed. Redirecting to backup transaction queue...");
-            }
-        }).render('#paypal-button-container');
-    } catch (err) {
-        console.error("PayPal Buttons rendering failed:", err);
-        document.getElementById('paypal-mock-btn').style.display = 'block';
-        document.getElementById('paypal-button-container').style.display = 'none';
-    }
-}
-
-function openCheckout(planName) {
-    if (planName === 'Enterprise Grid') {
-        alert("Connecting you to J.A.R.V.I.S. Core Engineering... Handshake initiated.");
-        return;
-    }
-    
-    if (planName === 'Pro Edition') {
-        window.location.href = "https://buy.stripe.com/4gM3cu5h9dgC0r9bu79fW01";
-        return;
-    }
-    
-    currentActivePlan = planName;
-    selectedPlanName.textContent = planName;
-    
-    // Clear forms and processing states
-    document.getElementById('payment-form').reset();
-    processingOverlay.classList.remove('active');
-    successOverlay.classList.remove('active');
-    
-    // Collapse accordion files
-    const allAccs = document.querySelectorAll('.checkout-accordion');
-    allAccs.forEach(acc => acc.classList.remove('active'));
-    
-    // Calculate values
-    let basePrice = 0;
-    if (planName === 'Pro Edition') basePrice = 49;
-    else if (planName === 'Free Edition') basePrice = 0;
-    
-    summarySubtotal.textContent = `$${basePrice.toFixed(2)}`;
-    summaryDiscountRow.style.display = 'none';
-    summaryTotal.textContent = `$${basePrice.toFixed(2)}`;
-    
-    // Hide payment tabs/headers/inputs since Free is 100% cardless
-    const paymentTabs = document.querySelector('.payment-tabs');
-    const paymentHeaders = document.querySelector('.payment-mode-header-row');
-    const paymentCardSection = document.getElementById('payment-card-section');
-    const submitBtn = document.getElementById('pay-submit-btn');
-    
-    if (paymentTabs) paymentTabs.style.display = 'none';
-    if (paymentHeaders) paymentHeaders.style.display = 'none';
-    if (paymentCardSection) paymentCardSection.style.display = 'none';
-    if (submitBtn) submitBtn.textContent = 'Get Free Workstation License';
-    
-    checkoutModal.classList.add('free-mode');
-    checkoutModal.classList.add('active');
-}
-
-function closeCheckout() {
-    checkoutModal.classList.remove('free-mode');
-    checkoutModal.classList.remove('active');
-}
-
-// Handle payment tabs
-function switchPayTab(type) {
-    if (type === 'card') {
-        tabCardBtn.classList.add('active');
-        tabPaypalBtn.classList.remove('active');
-        cardSection.style.display = 'block';
-        paypalSection.style.display = 'none';
-    } else {
-        tabCardBtn.classList.remove('active');
-        tabPaypalBtn.classList.add('active');
-        cardSection.style.display = 'none';
-        paypalSection.style.display = 'block';
-    }
-}
-
-// Auto-formats credit card digits
-function formatCardNumber(input) {
-    let value = input.value.replace(/\D/g, '');
-    let formatted = '';
-    for (let i = 0; i < value.length; i++) {
-        if (i > 0 && i % 4 === 0) {
-            formatted += ' ';
+    function onPointerLeave() {
+        isHovering = false;
+        targetTiltX = 0;
+        targetTiltY = 0;
+        targetGlareX = 50;
+        targetGlareY = 50;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateTransform);
         }
-        formatted += value[i];
     }
-    input.value = formatted;
-}
 
-// Auto-formats MM/YY expiry
-function formatExpiry(input) {
-    let value = input.value.replace(/\D/g, '');
-    if (value.length > 2) {
-        input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
-    } else {
-        input.value = value;
-    }
-}
+    stage.addEventListener('pointerenter', onPointerEnter);
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerleave', onPointerLeave);
 
-// Process purchase simulation
-function processPayment(e) {
-    e.preventDefault();
-    
-    processingOverlay.classList.add('active');
-    
-    const steps = [
-        "Verifying Payment Credentials...",
-        "Authorizing Dynamic Token...",
-        "Contacting Gateway API...",
-        "Generating Local Decryption License...",
-        "Finalizing Uplink Handshake..."
-    ];
-    
-    // Check if Stripe Elements is active and mounted AND it's a paid plan
-    if (currentActivePlan !== 'Free Edition' && stripeInstance && stripeCardElement && document.getElementById('stripe-card-mount').style.display === 'block') {
-        processingStep.textContent = "Tokenizing card data via Stripe API...";
-        stripeInstance.createToken(stripeCardElement).then(function(result) {
-            if (result.error) {
-                processingOverlay.classList.remove('active');
-                alert("Stripe card verification failed: " + result.error.message);
-            } else {
-                console.log("Stripe Token generated:", result.token);
-                processingStep.textContent = `Card verified [Token: ${result.token.id.substring(0, 10)}...]`;
-                runSimulatedTransactionSteps(steps, 1);
-            }
-        });
-    } else {
-        // Run standard sandbox simulations
-        runSimulatedTransactionSteps(steps, 0);
-    }
-}
-
-function runSimulatedTransactionSteps(steps, startIdx) {
-    let currentStep = startIdx;
-    processingStep.textContent = steps[currentStep];
-    
-    const stepInterval = setInterval(() => {
-        currentStep++;
-        if (currentStep < steps.length) {
-            processingStep.textContent = steps[currentStep];
-        } else {
-            clearInterval(stepInterval);
-            showSuccessScreen();
-        }
-    }, 700);
-}
-
-function showSuccessScreen() {
-    const procOverlay = document.getElementById('processing-overlay');
-    if (procOverlay) {
-        procOverlay.classList.remove('active');
-    }
-    
-    let generatedKey = '';
-    const keyParts = [];
-    for (let i = 0; i < 2; i++) {
-        keyParts.push(Math.random().toString(36).substring(2, 6).toUpperCase());
-    }
-    
-    if (currentActivePlan === 'Pro Edition') {
-        generatedKey = `JVS-PRO-${keyParts.join('-')}`;
-        document.getElementById('provisioned-license-key').textContent = "SENT TO EMAIL (CHECK INBOX)";
-        document.getElementById('provisioned-license-key').style.fontSize = "0.85rem";
-        document.getElementById('provisioned-license-key').style.letterSpacing = "0.5px";
-    } else {
-        generatedKey = `JVS-FREE-${keyParts.join('-')}`;
-        document.getElementById('provisioned-license-key').textContent = generatedKey;
-    }
-    
-    // Register payment on backend cloud server (if active)
-    const urlParams = new URLSearchParams(window.location.search);
-    const emailFromUrl = urlParams.get('email');
-    const sessionIdFromUrl = urlParams.get('session_id');
-    const emailInput = document.getElementById('checkout-email');
-    
-    let emailVal = "dbekas314@gmail.com";
-    if (emailFromUrl && emailFromUrl.trim()) {
-        emailVal = emailFromUrl.trim();
-    } else if (emailInput && emailInput.value.trim()) {
-        emailVal = emailInput.value.trim();
-    }
-    const emailNotice = document.getElementById('success-email-notice');
-    if (emailNotice) {
-        emailNotice.textContent = "Establishing uplink and scheduling activation email...";
-        emailNotice.style.color = "var(--text-color)";
-    }
-    
-    fetch('https://script.google.com/macros/s/AKfycbwAhxKyvx6eQ0a5Ybliowv8qpz0Otlnlz3zRtw6R1Wg4JwYutnz9dgqdf_ju6gzmpC0vQ/exec', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'text/plain'
-        },
-        body: JSON.stringify({
-            email: emailVal,
-            session_id: sessionIdFromUrl || "",
-            plan_name: currentActivePlan,
-            license_key: generatedKey
-        })
-    })
-    .then(res => {
-        if (res.ok) {
-            return res.json();
-        }
-        throw new Error("API call failed");
-    })
-    .then(data => {
-        console.log("Successfully registered license on J.A.R.V.I.S. Cloud Server:", data);
-        if (emailNotice) {
-            const finalEmail = data.email || emailVal;
-            if (data.smtp_sent) {
-                emailNotice.textContent = `📧 Onboarding Welcome Email successfully sent to ${finalEmail}!`;
-                emailNotice.style.color = "#10b981"; // Success green
-            } else {
-                emailNotice.textContent = `💾 SMTP Offline // Onboarding welcome email saved to inbox/${data.email_file}`;
-                emailNotice.style.color = "#f59e0b"; // Warning amber
-            }
-        }
-    })
-    .catch(err => {
-        console.warn("Could not reach cloud server for online registration:", err);
-        if (emailNotice) {
-            emailNotice.textContent = "⚠️ Cloud Server offline. Local simulation active.";
-            emailNotice.style.color = "#ef4444"; // Error red
-        }
-    });
-    
-    const succOverlay = document.getElementById('success-overlay');
-    if (succOverlay) {
-        succOverlay.classList.add('active');
-    }
-}
-
-// Collapsible accordion controller
-function toggleAccordion(accId) {
-    const content = document.getElementById(accId);
-    if (!content) return;
-    
-    const parent = content.parentElement;
-    const isOpen = parent.classList.contains('active');
-    
-    const allAccs = document.querySelectorAll('.checkout-accordion');
-    allAccs.forEach(acc => acc.classList.remove('active'));
-    
-    if (!isOpen) {
-        parent.classList.add('active');
-    }
-}
-
-// Auto-fill Card helper for Sandbox Testing
-function autofillTestCard() {
-    switchPayTab('card');
-    
-    const nameInput = document.getElementById('card-name');
-    const numInput = document.getElementById('card-number');
-    const expInput = document.getElementById('card-expiry');
-    const cvcInput = document.getElementById('card-cvc');
-    
-    if (nameInput) nameInput.value = "John Doe";
-    if (numInput) {
-        numInput.value = "4242 4242 4242 4242";
-        formatCardNumber(numInput);
-    }
-    if (expInput) {
-        expInput.value = "12/29";
-        formatExpiry(expInput);
-    }
-    if (cvcInput) cvcInput.value = "123";
-    
-    // Animate inputs brief glow
-    const inputs = [nameInput, numInput, expInput, cvcInput];
-    inputs.forEach(input => {
-        if (input) {
-            input.style.borderColor = 'var(--accent)';
-            input.style.boxShadow = '0 0 10px var(--accent-glow)';
-            setTimeout(() => {
-                input.style.borderColor = '';
-                input.style.boxShadow = '';
-            }, 800);
+    card.addEventListener('focus', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+        targetGlareX = 50;
+        targetGlareY = 50;
+        if (!rafId) {
+            rafId = requestAnimationFrame(updateTransform);
         }
     });
 }
 
 
-// 7. Local Cognitive Core Estimator
+// 6. Local Cognitive Core Estimator
 function updateEstimator() {
     const slider = document.getElementById('param-slider');
     if (!slider) return;
@@ -849,7 +509,7 @@ function updateEstimator() {
     const intelFill = document.getElementById('intelligence-progress');
     
     let modelScale = "";
-    let tier = "";
+    const tier = "COMMUNITY EDITION";
     let ramText = "";
     let speedText = "";
     let intelText = "";
@@ -861,30 +521,27 @@ function updateEstimator() {
     
     switch (val) {
         case 1:
-            modelScale = "1.5B (Tiny)";
-            tier = "FREE EDITION";
+            modelScale = "1.5B (Fast)";
             ramText = "~1.1 GB VRAM";
             speedText = "72 tok/sec";
             intelText = "62%";
-            hwText = "Any standard Integrated Graphics / Office Laptop (Minimum 4GB RAM)";
+            hwText = "Office PC / Standard Laptop (Min 4GB System RAM)";
             ramPct = 10;
             speedPct = 95;
             intelPct = 45;
             break;
         case 2:
-            modelScale = "3B (Default)";
-            tier = "FREE EDITION";
+            modelScale = "3B (Balanced)";
             ramText = "~2.2 GB VRAM";
             speedText = "48 tok/sec";
             intelText = "78%";
-            hwText = "Intel Iris Xe / AMD Radeon Integrated Graphics (Minimum 8GB RAM)";
+            hwText = "Integrated GPU / Intel Iris Xe / AMD Radeon (Min 8GB System RAM)";
             ramPct = 20;
             speedPct = 70;
             intelPct = 65;
             break;
         case 3:
-            modelScale = "7B (Pro)";
-            tier = "PRO EDITION";
+            modelScale = "7B (Reasoning)";
             ramText = "~5.1 GB VRAM";
             speedText = "28 tok/sec";
             intelText = "89%";
@@ -894,8 +551,7 @@ function updateEstimator() {
             intelPct = 80;
             break;
         case 4:
-            modelScale = "13B (Elite)";
-            tier = "PRO EDITION";
+            modelScale = "14B (Deep Cortex)";
             ramText = "~9.8 GB VRAM";
             speedText = "18 tok/sec";
             intelText = "94%";
@@ -905,12 +561,11 @@ function updateEstimator() {
             intelPct = 90;
             break;
         case 5:
-            modelScale = "20B (Enterprise)";
-            tier = "ENTERPRISE GRID";
+            modelScale = "32B (Max Reasoning)";
             ramText = "~15.6 GB VRAM";
             speedText = "12 tok/sec";
             intelText = "98%";
-            hwText = "Workstation GPU (NVIDIA RTX 4080 / RTX 4090 or Apple Studio, 64GB RAM)";
+            hwText = "Workstation GPU (NVIDIA RTX 4080 / RTX 4090 or Apple M-Series, 64GB RAM)";
             ramPct = 95;
             speedPct = 15;
             intelPct = 98;
@@ -929,19 +584,9 @@ function updateEstimator() {
     if (intelFill) intelFill.style.width = `${intelPct}%`;
     
     if (estTier) {
-        if (tier === "FREE EDITION") {
-            estTier.style.background = "rgba(0, 229, 255, 0.15)";
-            estTier.style.color = "var(--accent)";
-            estTier.style.borderColor = "var(--accent)";
-        } else if (tier === "PRO EDITION") {
-            estTier.style.background = "rgba(245, 158, 11, 0.15)";
-            estTier.style.color = "var(--accent-2)";
-            estTier.style.borderColor = "var(--accent-2)";
-        } else {
-            estTier.style.background = "rgba(168, 85, 247, 0.15)";
-            estTier.style.color = "#a855f7";
-            estTier.style.borderColor = "#a855f7";
-        }
+        estTier.style.background = "rgba(0, 229, 255, 0.15)";
+        estTier.style.color = "var(--accent)";
+        estTier.style.borderColor = "var(--accent)";
     }
 }
 
@@ -1201,7 +846,7 @@ function runCalibrationBenchmark() {
         await logLine("Running FP16 matrix multiplier validation tests...", 450);
         await logLine("Testing batch size latency: 1.45 ms/token", 300);
         await logLine("Speed estimation: 28 tokens/sec calculated on 7B parameters", 300);
-        await logLine("Node Capability Level: PRO EDITION COMPATIBLE", 300);
+        await logLine("Calibration Target: 7B Parameter Model", 300);
         await logLine("Finalizing calibration configurations...", 200);
         
         setTimeout(() => {
@@ -1610,112 +1255,103 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Local AI Cognitive Estimator
     updateEstimator();
 
-    // Load checkout gateway config
-    loadGatewayConfig();
-
-    // Check if redirecting from a successful Stripe Payment
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('status') === 'success') {
-        currentActivePlan = 'Pro Edition';
-        
-        // Dynamically update the summary pricing elements to show Pro Edition pricing
-        const subtotalEl = document.getElementById('summary-subtotal');
-        const totalEl = document.getElementById('summary-total');
-        if (subtotalEl) subtotalEl.textContent = "$49.00";
-        if (totalEl) totalEl.textContent = "$49.00";
-        
-        // Retrieve dynamically to prevent null errors on early load
-        const modalEl = document.getElementById('checkout-modal');
-        if (modalEl) {
-            modalEl.classList.add('active');
-        }
-        
-        setTimeout(() => {
-            showSuccessScreen();
-            
-            // Clean up the URL search parameters so refreshing doesn't show the popup again
-            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-            window.history.replaceState({path: cleanUrl}, '', cleanUrl);
-        }, 1200);
-    }
+    // Initialize Aerospace Specimen Tag pointer tracking & specular glare
+    initSpecimenPointerTracking();
 
     // -------------------------------------------------------------
-    // CMO & GROWTH ENGINE DYNAMIC LOGIC
+    // PRIVACY & COOKIE CONSENT ENGINE (GDPR / ePrivacy Directive)
     // -------------------------------------------------------------
+    const COOKIE_CONSENT_KEY = 'jarvis_cookie_consent_v2';
 
-    // 1. Dynamic Countdown Timer
-    function startCountdownTimer() {
-        const timerEl = document.getElementById('countdown-timer');
-        if (!timerEl) return;
+    window.initCookieConsent = function() {
+        const consent = getStoredConsent();
+        const banner = document.getElementById('cookie-banner');
+        const reopenBtn = document.getElementById('cookie-reopen-btn');
 
-        function updateTimer() {
-            const now = new Date();
-            // Count down to midnight of current day
-            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-            const diffMs = midnight - now;
-
-            const hours = Math.floor(diffMs / (1000 * 60 * 60));
-            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-            const hh = String(hours).padStart(2, '0');
-            const mm = String(minutes).padStart(2, '0');
-            const ss = String(seconds).padStart(2, '0');
-
-            timerEl.textContent = `${hh}:${mm}:${ss}`;
+        if (!consent) {
+            if (banner) banner.style.display = 'block';
+        } else {
+            if (banner) banner.style.display = 'none';
+            if (reopenBtn) reopenBtn.style.display = 'block';
+            if (consent.analytics) {
+                loadCloudflareAnalytics();
+            }
         }
+    };
 
-        updateTimer();
-        setInterval(updateTimer, 1000);
-    }
-    startCountdownTimer();
-
-    // 2. Recent Purchases Notification Toast
-    function initRecentPurchasesToast() {
-        const toast = document.getElementById('purchase-toast');
-        const toastText = document.getElementById('toast-text');
-        const toastTime = document.getElementById('toast-time');
-        if (!toast || !toastText || !toastTime) return;
-
-        const purchaseEvents = [
-            { location: "Munich, Germany", plan: "Pro Edition", time: "just now" },
-            { location: "Seattle, USA", plan: "Pro Edition", time: "2 minutes ago" },
-            { location: "Austin, USA", plan: "Pro Edition", time: "4 minutes ago" },
-            { location: "London, UK", plan: "Pro Edition", time: "just now" },
-            { location: "Seoul, South Korea", plan: "Pro Edition", time: "1 minute ago" },
-            { location: "Tokyo, Japan", plan: "Pro Edition", time: "3 minutes ago" },
-            { location: "Sydney, Australia", plan: "Pro Edition", time: "5 minutes ago" },
-            { location: "Paris, France", plan: "Pro Edition", time: "2 minutes ago" },
-            { location: "Amsterdam, Netherlands", plan: "Pro Edition", time: "just now" },
-            { location: "Nicosia, Cyprus", plan: "Pro Edition", time: "4 minutes ago" }
-        ];
-
-        let index = 0;
-
-        function showNextToast() {
-            const event = purchaseEvents[index];
-            toastText.innerHTML = `Developer in <strong style="color: var(--accent);">${event.location}</strong> compiled <strong style="color: var(--accent-2);">${event.plan}</strong> license`;
-            toastTime.textContent = event.time;
-
-            // Slide in
-            toast.classList.add('show');
-
-            // Slide out after 6 seconds
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 6000);
-
-            // Move to next event
-            index = (index + 1) % purchaseEvents.length;
-
-            // Schedule next toast (every 35 seconds)
-            setTimeout(showNextToast, 35000);
+    function getStoredConsent() {
+        try {
+            const val = localStorage.getItem(COOKIE_CONSENT_KEY);
+            return val ? JSON.parse(val) : null;
+        } catch (e) {
+            return null;
         }
-
-        // Trigger first toast after 8 seconds of site landing
-        setTimeout(showNextToast, 8000);
     }
-    initRecentPurchasesToast();
+
+    window.saveConsent = function(preferences) {
+        const record = {
+            necessary: true,
+            analytics: Boolean(preferences.analytics),
+            timestamp: new Date().toISOString(),
+            version: '2.0.0'
+        };
+        try {
+            localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(record));
+        } catch (e) {}
+
+        const banner = document.getElementById('cookie-banner');
+        if (banner) banner.style.display = 'none';
+        closeCookieModal();
+
+        const reopenBtn = document.getElementById('cookie-reopen-btn');
+        if (reopenBtn) reopenBtn.style.display = 'block';
+
+        if (record.analytics) {
+            loadCloudflareAnalytics();
+        }
+    };
+
+    window.handleCookieChoice = function(choice) {
+        if (choice === 'accept_all') {
+            window.saveConsent({ analytics: true });
+        } else if (choice === 'reject') {
+            window.saveConsent({ analytics: false });
+        }
+    };
+
+    window.openCookieModal = function() {
+        const modal = document.getElementById('cookie-modal');
+        if (!modal) return;
+        const consent = getStoredConsent();
+        const analyticsBox = document.getElementById('cookie-cat-analytics');
+        if (analyticsBox) {
+            analyticsBox.checked = consent ? Boolean(consent.analytics) : false;
+        }
+        modal.style.display = 'flex';
+    };
+
+    window.closeCookieModal = function() {
+        const modal = document.getElementById('cookie-modal');
+        if (modal) modal.style.display = 'none';
+    };
+
+    window.saveCustomCookiePreferences = function() {
+        const analyticsBox = document.getElementById('cookie-cat-analytics');
+        const allowsAnalytics = analyticsBox ? analyticsBox.checked : false;
+        window.saveConsent({ analytics: allowsAnalytics });
+    };
+
+    let cloudflareLoaded = false;
+    function loadCloudflareAnalytics() {
+        if (cloudflareLoaded) return;
+        cloudflareLoaded = true;
+        // Optional Cloudflare Web Analytics is currently inactive as no production token is configured.
+        // Zero third-party analytics scripts or tracking beacons are injected.
+        console.log('[Privacy] Analytics consent recorded; third-party beacon currently inactive.');
+    }
+
+    // Initialize consent banner check on page load
+    window.initCookieConsent();
 
     // 3. FAQ Accordion Click Handlers
     function initFaqAccordion() {
@@ -1740,6 +1376,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     initFaqAccordion();
+
+    // 4. Keyboard Accessibility: Close active modals on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+            if (typeof closeCookieModal === 'function') closeCookieModal();
+        }
+    });
 });
 
 

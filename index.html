@@ -8,7 +8,7 @@
     <!-- SEO Meta Tags -->
     <meta name="description" content="Deploy J.A.R.V.I.S. – A secure, 100% offline local AI operating system for Windows. Voice controls, local semantic memory, multi-agent swarms, and an encrypted mobile deck link.">
     <meta name="keywords" content="local ai, offline assistant, jarvis, windows automation, local llm, agent swarm, chroma db, private assistant">
-    <meta name="author" content="Dimitris Bekas">
+    <meta name="author" content="J.A.R.V.I.S. Maintainer">
     <meta name="robots" content="index, follow">
 
     <!-- OpenGraph (Facebook, Discord, Telegram, LinkedIn) -->
@@ -55,8 +55,8 @@
                 <a href="#explorer">Interface</a>
                 <a href="#estimator">Calibrator</a>
                 <a href="#console">Terminal</a>
-                <a href="#pricing">Packages</a>
-                <button class="nav-btn" onclick="scrollToSection('pricing')">Deploy</button>
+                <a href="#deployment">Deployment</a>
+                <button class="nav-btn" onclick="scrollToSection('deployment')">Deploy Node</button>
             </nav>
         </div>
     </header>
@@ -70,7 +70,7 @@
                 A secure, multi-threaded AI operating system for Windows. Combines offline wake word voice streaming, SQLite3 semantic vector memory recall, and a modular Office Suite natively.
             </p>
             <div class="hero-actions scroll-reveal fade-up-delay-3">
-                <button class="btn btn-glowing" onclick="scrollToSection('pricing')">Select Deployment</button>
+                <button class="btn btn-glowing" onclick="scrollToSection('deployment')">Deploy Community Node</button>
                 <button class="btn btn-outline" onclick="scrollToSection('console')">Launch Live CLI</button>
             </div>
         </div>
@@ -110,8 +110,8 @@
             </div>
             <div class="card scroll-reveal scroll-3d">
                 <div class="card-icon">🛰️</div>
-                <h3>Overwatch Telemetry</h3>
-                <p>Establishes an administrative loop back to the cloud. Manages remote cron loops via the <code>chronos_daemon</code>, executes background PowerShell tasks, and updates nodes seamlessly.</p>
+                <h3>Overwatch Automation</h3>
+                <p>Manages background automation loops via the <code>chronos_daemon</code>, executes scheduled PowerShell tasks, and monitors local workstation health without external cloud reliance.</p>
             </div>
         </div>
     </section>
@@ -328,7 +328,7 @@
                                         <span class="node-state">IDLE</span>
                                     </div>
                                 </div>
-                                <svg class="swarm-paths-svg">
+                                <svg class="swarm-paths-svg" aria-hidden="true">
                                     <!-- Dynamic path lines connecting elements -->
                                     <path id="path-res-cod" d="M 50 25 L 150 25" fill="none" stroke="rgba(0,229,255,0.15)" stroke-width="2" />
                                     <path id="path-cod-aud" d="M 150 25 L 150 125" fill="none" stroke="rgba(0,229,255,0.15)" stroke-width="2" />
@@ -416,7 +416,7 @@
                     
                     <div class="hardware-tier-badge">
                         <span>Target Engine:</span>
-                        <div class="tier-badge" id="estimator-tier">FREE EDITION</div>
+                        <div class="tier-badge" id="estimator-tier">COMMUNITY EDITION</div>
                     </div>
                     
                     <div style="margin-top: 30px;">
@@ -475,179 +475,148 @@
         </div>
     </section>
 
-    <!-- Pricing Packages -->
-    <section class="pricing-section" id="pricing">
+    <!-- Community Deployment & Specimen Section -->
+    <section class="deployment-section" id="deployment">
         <div class="section-header scroll-reveal fade-up">
-            <h2>Select Deployment Package</h2>
-            <p>Deploy your J.A.R.V.I.S. node. Lifetime licensing options with secure payment protocols. Own your AI forever.</p>
-            <div class="billing-toggle">
-                <span class="discount-badge" style="font-size: 1.15rem; padding: 10px 20px; border-radius: 20px; font-weight: 800; background: linear-gradient(135deg, #00ff87 0%, #60efff 100%); color: #02040a; letter-spacing: 0.5px; box-shadow: 0 0 20px rgba(0, 255, 135, 0.3);">⚡ ONE-TIME LIFETIME PURCHASES — OWN YOUR COGNITION FOREVER</span>
-            </div>
+            <div class="badge">J.A.R.V.I.S. // COMMUNITY EDITION</div>
+            <h2>Genesis Release Staging</h2>
+            <p>Open-source local AI workstation assistant for Windows. Powered by local LLMs via Ollama, local voice matrix, and auditable Python source.</p>
         </div>
-        <div class="pricing-grid">
-            <!-- Free Edition -->
-            <div class="price-card scroll-reveal slide-left scroll-3d">
-                <div class="price-tier">FREE CORE</div>
-                <div class="price-value"><span class="price-currency">$</span><span class="price-num" id="core-price">0</span><span class="price-period" id="core-period"> forever</span></div>
-                <p class="price-desc">Basic voice routing and standard local index memory. For hobbyists trying out offline AI.</p>
-                <ul class="price-features">
-                    <li>✔ Offline voice matrix & speaker</li>
-                    <li>✔ Standard vector memory database</li>
-                    <li>✔ Sandbox venv code execution</li>
-                    <li>✔ Built-in Office Suite (Word, Excel, PDF)</li>
-                    <li>❌ Cyber Sentry AI-Firewall & Shell Watchdog</li>
-                    <li>❌ The Architect Canvas (Visual code engine)</li>
-                    <li>❌ Phantom Nexus Swarms (Multi-agent workspace)</li>
-                    <li>❌ Global Mobile Deck Link (Remote File Access)</li>
-                </ul>
-                <button class="price-btn" onclick="openCheckout('Free Edition')">Deploy Free Core</button>
-            </div>
-            <!-- Pro Edition -->
-            <div class="price-card recommended scroll-reveal scale-in scroll-3d">
-                <div class="card-badge">RECOMMENDED DEPLOYMENT</div>
-                <div class="price-tier">PRO EDITION</div>
-                <div class="price-value"><span class="price-currency">$</span><span class="price-num" id="pro-price">49</span><span class="price-period" id="pro-period"> one-time</span> <span style="font-size: 1.25rem; text-decoration: line-through; color: var(--text-muted); margin-left: 10px; font-weight: 500;">$99</span></div>
-                <p class="price-desc">Full cognitive autonomy, visual system architecture, and encrypted remote access deck.</p>
-                <ul class="price-features">
-                    <li>✔ **All Core Local Features**</li>
-                    <li>✔ **Cyber Sentry AI-Firewall** (Intercepts bad shell scripts)</li>
-                    <li>✔ **The Architect Canvas** (Visual drag-and-drop code builder)</li>
-                    <li>✔ **Phantom Nexus Workspace** (3 parallel autonomous agents)</li>
-                    <li>✔ **Global Mobile Deck Link** (Ngrok tunnels & File explorer)</li>
-                    <li>✔ **Throw-to-Screen** (Live casting & camera telemetry)</li>
-                    <li>✔ **Perpetual Lifetime Updates** & priority support</li>
-                </ul>
-                <button class="price-btn btn-glowing" onclick="openCheckout('Pro Edition')">Deploy Pro Edition</button>
-                <!-- Dynamic Scarcity & Countdown -->
-                <div class="pricing-countdown-container">
-                    <span class="pricing-countdown-label">🔥 50% INTRODUCTORY DISCOUNT ENDS IN:</span>
-                    <div class="countdown-timer-wrap">
-                        <div class="countdown-timer" id="countdown-timer">02:45:12</div>
+
+        <div class="deployment-container">
+            <!-- Left: Deployment Manifest & Source / Staging Actions -->
+            <div class="deployment-manifest scroll-reveal slide-left">
+                <div class="manifest-card">
+                    <div class="manifest-header">
+                        <span class="manifest-tag">SPECIFICATION</span>
+                        <span class="manifest-status">STAGING</span>
+                    </div>
+                    <h3 class="manifest-title">Workstation Node Manifest</h3>
+                    <p class="manifest-desc">
+                        Full local-first cognitive architecture. Designed for local reasoning via Ollama, local vector memory, and auditable open-source tooling.
+                    </p>
+
+                    <ul class="manifest-features">
+                        <li><span class="feat-bullet">◆</span> <strong>Full Duplex Voice Matrix:</strong> Continuous listening, wake word detection, and zero-latency local TTS synthesis.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Living SQLite Vector Cortex:</strong> 3-tier semantic recall, episodic timeline logging, and active fact extraction.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>The Architect Canvas:</strong> Visual 3D drag-and-drop workspace for building system routines and node pipelines.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Phantom Nexus Multi-Agent Swarms:</strong> Parallel autonomous agents executing long-running ReAct loops.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Cyber Sentry Shell Watchdog:</strong> Real-time heuristic safety checks preventing destructive terminal execution.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Dynamic Island HUD:</strong> Floating top-of-screen status pills, active timers, and execution alerts.</li>
+                    </ul>
+
+                    <div class="manifest-specs-box">
+                        <div class="spec-row">
+                            <span class="spec-key">Target Platform:</span>
+                            <span class="spec-val">Microsoft Windows 10 / 11 (64-bit)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Inference Host:</span>
+                            <span class="spec-val">Ollama (100% Local Inference)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Hardware Minimum:</span>
+                            <span class="spec-val">8GB RAM (16GB+ & Dedicated GPU Recommended)</span>
+                        </div>
+                    </div>
+
+                    <!-- Verified Action & Release Staging Notice -->
+                    <div class="deployment-actions">
+                        <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" class="btn btn-glowing manifest-btn">
+                            <span class="btn-icon">⚡</span> Access Source & Installation Guide
+                        </a>
+                    </div>
+
+                    <div class="release-pending-notice" role="status">
+                        <div class="notice-badge">STAGING</div>
+                        <div class="notice-body">
+                            <strong>v5.4.2 Standalone Release Asset:</strong> Direct compiled binary package is undergoing integrity validation. Once verified, official release assets and canonical SHA-256 signatures will be published on GitHub Releases.
+                        </div>
+                    </div>
+
+                    <div class="terminal-quickstart">
+                        <span class="quickstart-label">DEVELOPER QUICKSTART:</span>
+                        <div class="quickstart-box">
+                            <code>git clone https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-.git</code>
+                        </div>
                     </div>
                 </div>
             </div>
-            <!-- Enterprise Grid -->
-            <div class="price-card scroll-reveal slide-right scroll-3d">
-                <div class="price-tier">ENTERPRISE GRID</div>
-                <div class="price-value"><span class="price-num">Custom</span></div>
-                <p class="price-desc">Scale systems across multiple cluster locations with SLA priority support.</p>
-                <ul class="price-features">
-                    <li>✔ **Everything in Pro Edition**</li>
-                    <li>✔ Dedicated multi-node sync tunnels</li>
-                    <li>✔ Local Custom LLM fine-tuning</li>
-                    <li>✔ 24/7 Priority SLA engineering support</li>
-                    <li>✔ Enterprise directory indexers</li>
-                </ul>
-                <button class="price-btn" onclick="openCheckout('Enterprise Grid')">Contact Engineering</button>
-            </div>
-        </div>
 
-        <!-- Trust Badges Row -->
-        <div class="trust-badges-bar scroll-reveal fade-up">
-            <div class="badge-item">
-                <span class="badge-item-icon">🛡️</span>
-                <div class="badge-item-text">
-                    <span class="badge-item-title">100% Local Privacy</span>
-                    <span class="badge-item-desc">No external API calls or database logs</span>
-                </div>
-            </div>
-            <div class="badge-item">
-                <span class="badge-item-icon">💰</span>
-                <div class="badge-item-text">
-                    <span class="badge-item-title">One-Time Payment</span>
-                    <span class="badge-item-desc">Own your node and memory forever</span>
-                </div>
-            </div>
-            <div class="badge-item">
-                <span class="badge-item-icon">💳</span>
-                <div class="badge-item-text">
-                    <span class="badge-item-title">Stripe Secured</span>
-                    <span class="badge-item-desc">Secure SSL encrypted payment processing</span>
-                </div>
-            </div>
-            <div class="badge-item">
-                <span class="badge-item-icon">⚡</span>
-                <div class="badge-item-text">
-                    <span class="badge-item-title">Instant Setup</span>
-                    <span class="badge-item-desc">License key and app delivered on purchase</span>
-                </div>
-            </div>
-        </div>
-    </section>
+            <!-- Right: The Aerospace Specimen Tag -->
+            <div class="specimen-stage-wrapper scroll-reveal slide-right">
+                <div class="specimen-stage" id="specimen-stage">
+                    <div class="specimen-card" id="pioneer-specimen" tabindex="0" role="region" aria-label="J.A.R.V.I.S. Aerospace Specimen Tag">
+                        <!-- Dynamic Specular Glare -->
+                        <div class="specimen-glare" id="specimen-glare" aria-hidden="true"></div>
 
-    <!-- Detailed Packages Comparison Grid -->
-    <section class="comparison-section">
-        <div class="section-header scroll-reveal fade-up">
-            <h2>Detailed Capability Matrix</h2>
-            <p>Compare the precise modules included in each J.A.R.V.I.S. package.</p>
-        </div>
-        <div class="comparison-table-wrapper scroll-reveal scale-in">
-            <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Core Module</th>
-                        <th>Free Edition</th>
-                        <th>Pro Edition</th>
-                        <th>Enterprise Grid</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="module-title">Offline Voice (pyaudio + openwakeword)</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Semantic Database (nomic-embed-text)</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Built-In Office Suite (Word, Excel, PDF)</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Overwatch Telemetry & Remote CMD</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Remote Tunnel Access (ngrok)</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">The Architect Canvas (Visual Engineering)</td>
-                        <td class="not-included">🔴 No</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Phantom Nexus Workspace (Swarm Mode)</td>
-                        <td class="not-included">🔴 No</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Cyber Sentry Antivirus & Quarantine</td>
-                        <td class="not-included">🔴 No</td>
-                        <td class="included">🟢 Included</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                    <tr>
-                        <td class="module-title">Custom LLM Fine-Tuning</td>
-                        <td class="not-included">🔴 No</td>
-                        <td class="not-included">🔴 No</td>
-                        <td class="included">🟢 Included</td>
-                    </tr>
-                </tbody>
-            </table>
+                        <!-- 0.5px Precision Hairline Corner Crop Marks -->
+                        <span class="specimen-crop top-left" aria-hidden="true"></span>
+                        <span class="specimen-crop top-right" aria-hidden="true"></span>
+                        <span class="specimen-crop bottom-left" aria-hidden="true"></span>
+                        <span class="specimen-crop bottom-right" aria-hidden="true"></span>
+
+                        <div class="specimen-header">
+                            <div class="specimen-id-group">
+                                <span class="specimen-plate-label">DATA-PLATE</span>
+                                <span class="specimen-serial">SPEC: WIN-64-LOCAL</span>
+                            </div>
+                            <span class="specimen-status-badge">COMMUNITY NODE</span>
+                        </div>
+
+                        <div class="specimen-core-graphic">
+                            <!-- Geometric SVG J.A.R.V.I.S. Insignia -->
+                            <svg class="specimen-insignia" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- Outer Segmented Circle with Precision Tick Lines -->
+                                <circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6" />
+                                <circle cx="80" cy="80" r="54" stroke="rgba(0, 229, 255, 0.4)" stroke-width="1" />
+                                <!-- Inscribed Concentric Hexagon -->
+                                <polygon points="80,36 118,58 118,102 80,124 42,102 42,58" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none" />
+                                <!-- Inscribed Triangle Pointing Downward into Core -->
+                                <polygon points="80,116 52,66 108,66" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0, 229, 255, 0.05)" />
+                                <!-- Precision Center Reticle -->
+                                <circle cx="80" cy="80" r="14" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+                                <circle cx="80" cy="80" r="5" fill="#f59e0b" />
+                                <!-- Crosshair Hairlines -->
+                                <line x1="80" y1="20" x2="80" y2="30" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+                                <line x1="80" y1="130" x2="80" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+                                <line x1="20" y1="80" x2="30" y2="80" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+                                <line x1="130" y1="80" x2="140" y2="80" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+                            </svg>
+                            <div class="specimen-title-block">
+                                <span class="specimen-designation">J.A.R.V.I.S. CORE ENGINE</span>
+                                <span class="specimen-edition">COMMUNITY EDITION // STAGED RELEASE</span>
+                            </div>
+                        </div>
+
+                        <div class="specimen-data-grid">
+                            <div class="spec-cell">
+                                <span class="spec-label">ARCHITECTURE</span>
+                                <span class="spec-val">LOCAL WORKSTATION HOST</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">EXECUTION</span>
+                                <span class="spec-val">REACT AGENTIC LOOP</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">MEMORY CORTEX</span>
+                                <span class="spec-val">SQLITE3 VECTOR DB</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">LICENSE STATUS</span>
+                                <span class="spec-val highlight-free">COMMUNITY ARCHITECTURE</span>
+                            </div>
+                        </div>
+
+                        <div class="specimen-footer">
+                            <div class="spec-hash-row">
+                                <span class="spec-hash-label">NODE SPECIFICATION:</span>
+                                <span class="spec-hash-code">SOURCE-AUDITABLE / STAGING</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -661,24 +630,24 @@
             <!-- FAQ 1 -->
             <div class="faq-item scroll-reveal fade-up">
                 <button class="faq-question">
-                    <span>Is J.A.R.V.I.S. really 100% offline and private?</span>
+                    <span>How does J.A.R.V.I.S. handle privacy and offline execution?</span>
                     <span class="arrow-icon">▼</span>
                 </button>
                 <div class="faq-answer-wrapper">
                     <div class="faq-answer">
-                        <p>Yes. All voice recording, wakeword detection, speech synthesis, document indexation, and LLM text generation occur locally on your machine. No telemetry of your chat transcripts, document files, or voice inputs is ever uploaded to external servers.</p>
+                        <p>By default, voice processing, wakeword detection, speech synthesis, document indexation, and LLM text generation occur locally on your PC via Ollama. No chat transcripts or documents are uploaded to our servers during local operation. If you explicitly activate optional online features (such as cloud LLM API keys, Google Firebase settings sync, or remote mobile deck tunnels), those features communicate via encrypted HTTPS as detailed in our <a href="privacy-policy.html" style="color: var(--accent);">Privacy Policy</a>.</p>
                     </div>
                 </div>
             </div>
             <!-- FAQ 2 -->
             <div class="faq-item scroll-reveal fade-up">
                 <button class="faq-question">
-                    <span>What are the license payment terms? Are there monthly fees?</span>
+                    <span>What are the license terms? Are there any hidden fees or subscriptions?</span>
                     <span class="arrow-icon">▼</span>
                 </button>
                 <div class="faq-answer-wrapper">
                     <div class="faq-answer">
-                        <p>Both Free and Pro packages are **One-Time Lifetime Payments**. Once you purchase the Pro Edition, you own the code license key forever. There are zero recurring subscriptions, zero monthly fees, and zero hidden costs.</p>
+                        <p>J.A.R.V.I.S. is transitioning to a free Community Edition release with zero subscription fees. The complete source code is hosted on GitHub for community developers. <em>Note: Standalone binary releases are undergoing licensing migration before unrestricted distribution.</em></p>
                     </div>
                 </div>
             </div>
@@ -702,19 +671,19 @@
                 </button>
                 <div class="faq-answer-wrapper">
                     <div class="faq-answer">
-                        <p>The Pro Edition includes an encrypted mobile link. This sets up a secure, authenticated local ngrok tunnel. When you scan the QR code on your workstation screen, your mobile device gets an encrypted token to interact with your workstation's file systems and scheduling assistant securely from anywhere.</p>
+                        <p>The mobile companion deck connects to your local machine via an authenticated Cloudflare or Ngrok tunnel. When you scan the QR code on your workstation screen, your mobile device gets an encrypted token to interact with your workstation's file systems and scheduling assistant securely from anywhere.</p>
                     </div>
                 </div>
             </div>
             <!-- FAQ 5 -->
             <div class="faq-item scroll-reveal fade-up">
                 <button class="faq-question">
-                    <span>Is there a money-back guarantee?</span>
+                    <span>What is the current status of features and workstation tools?</span>
                     <span class="arrow-icon">▼</span>
                 </button>
                 <div class="faq-answer-wrapper">
                     <div class="faq-answer">
-                        <p>Absolutely. If you are unable to run local models on your hardware or are not completely satisfied with the Pro Edition features, we offer a **14-day money-back guarantee**. Just email support and we will issue a full refund, no questions asked.</p>
+                        <p>Core voice duplex streaming, SQLite vector memory, and local Ollama model execution are fully available in the open repository. Workstation tools currently undergoing decoupling in the codebase (including The Architect Canvas and Phantom Nexus) will be fully accessible without commercial licensing once the Stage 2 licensing migration is complete.</p>
                     </div>
                 </div>
             </div>
@@ -726,188 +695,79 @@
         <div class="footer-content">
             <div class="footer-logo"><span class="logo-accent">◆</span> J.A.R.V.I.S. COGNITIVE NETWORK</div>
             <p>Secure Command Matrix for Windows Platforms. Powered by local LLMs.</p>
+            <div class="footer-operator-info" style="font-size: 0.8rem; color: var(--text-muted); margin: 10px 0; line-height: 1.5;">
+                <div><strong>Maintainer:</strong> J.A.R.V.I.S. Maintainer (Free Personal Open-Source Project)</div>
+                <div><strong>Primary Jurisdiction:</strong> Greece / European Union</div>
+            </div>
             <div class="footer-links">
-                <a href="#">Privacy Framework</a>
-                <a href="#">Deployment Terms</a>
-                <a href="https://github.com/DIMPM32145/Jarvis-Free" target="_blank">Repository</a>
-                <a href="YOUR_GOOGLE_FORM_URL" target="_blank" style="color: var(--accent-2); font-weight: bold; text-shadow: 0 0 10px rgba(245,158,11,0.2);">📥 Submit Feedback</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="cookie-policy.html">Cookie Policy</a>
+                <button type="button" class="footer-cookie-btn" onclick="openCookieModal()" style="background: none; border: none; color: inherit; cursor: pointer; text-decoration: underline; font-size: inherit; font-family: inherit;">Cookie Settings</button>
+                <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer">Source Repository</a>
             </div>
         </div>
     </footer>
 
-    <!-- Stripe/PayPal Checkout Modal Overlay -->
-    <div class="checkout-overlay" id="checkout-modal">
-        <div class="checkout-card">
-            <button class="close-btn" onclick="closeCheckout()">×</button>
-            <div class="checkout-grid">
-                <!-- Left panel: Order Summary -->
-                <div class="checkout-summary">
-                    <h3>Uplink Staging</h3>
-                    <div class="selected-plan" id="selected-plan-name">Pro Edition</div>
-                    <div class="summary-details">
-                        <div class="summary-row">
-                            <span>Base Deployment</span>
-                            <span id="summary-subtotal">$49.00</span>
-                        </div>
-                        <div class="summary-row discount" id="summary-discount-row" style="display:none;">
-                            <span>Annual Discount (20%)</span>
-                            <span id="summary-discount">-$9.80</span>
-                        </div>
-                        <div class="summary-row total">
-                            <span>Dynamic Total</span>
-                            <span id="summary-total">$49.00</span>
-                        </div>
-                    </div>
-                    <div class="deployment-notice">
-                        ⚡ Your unique license key and deployment package will be provisioned instantly upon network authorization.
-                    </div>
-                </div>
-                <!-- Right panel: Payment methods -->
-                <div class="checkout-payment">
-                    <div class="payment-mode-header-row">
-                        <h3>Select Payment Method</h3>
-                        <!-- Gateway Mode Badge (Live / Sandbox) -->
-                        <span class="payment-mode-badge" id="pay-mode-badge">🔒 SANDBOX ACTIVE</span>
-                    </div>
-                    <div class="payment-tabs">
-                        <button type="button" class="pay-tab active" id="btn-tab-card" onclick="switchPayTab('card')">Credit Card</button>
-                        <button type="button" class="pay-tab" id="btn-tab-paypal" onclick="switchPayTab('paypal')">PayPal</button>
-                    </div>
 
-                    <!-- Card Form -->
-                    <form id="payment-form" onsubmit="processPayment(event)">
-                        <!-- Global Customer Email -->
-                        <div class="input-group" style="margin-bottom: 20px;">
-                            <label for="checkout-email">Destination Email Address</label>
-                            <input type="email" id="checkout-email" placeholder="tony@stark.com" required>
-                            <span style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">◆ Your unique license key and welcome update zip will be emailed here.</span>
-                        </div>
 
-                        <!-- Dynamic Stripe Elements input container mount -->
-                        <div id="stripe-card-mount" style="display:none; margin-bottom: 20px; border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; background: #05070e;"></div>
-
-                        <!-- Static Sandbox Card Fields -->
-                        <div id="payment-card-section">
-                            <div class="input-group">
-                                <label for="card-name">Cardholder Name</label>
-                                <input type="text" id="card-name" placeholder="John Doe">
-                            </div>
-                            <div class="input-group">
-                                <label for="card-number">Card Number</label>
-                                <div class="card-input-wrapper">
-                                    <input type="text" id="card-number" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCardNumber(this)">
-                                </div>
-                            </div>
-                            <div class="input-row">
-                                <div class="input-group">
-                                    <label for="card-expiry">Expiration</label>
-                                    <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
-                                </div>
-                                <div class="input-group">
-                                    <label for="card-cvc">CVC</label>
-                                    <input type="password" id="card-cvc" placeholder="•••" maxlength="3">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- PayPal Button Section -->
-                        <div id="payment-paypal-section" style="display:none;">
-                            <div id="paypal-button-container" style="display:none; min-height: 50px;"></div>
-                            <div class="paypal-mock-btn" id="paypal-mock-btn">
-                                <span class="paypal-text"><span class="blue">Pay</span><span class="gold">Pal</span></span> Checkout
-                            </div>
-                            <p style="font-size: 11px; color: gray; text-align: center; margin-top: 10px;">
-                                Tapping the button redirects to the secure PayPal authentication gateway.
-                            </p>
-                        </div>
-
-                        <button type="submit" class="checkout-submit-btn" id="pay-submit-btn">Authorize Node Connection</button>
-                    </form>
-
-                    <!-- Accordions for Payment Routing & Sandbox testing instructions -->
-                    <div class="checkout-accordions">
-                        <div class="checkout-accordion">
-                            <button type="button" class="accordion-trigger" onclick="toggleAccordion('routing-acc')">
-                                <span>◆ PAYMENT ROUTING SPECIFICATION</span>
-                                <span class="arrow">▼</span>
-                            </button>
-                            <div class="accordion-content" id="routing-acc">
-                                <p><strong>Where does the money go?</strong></p>
-                                <ul>
-                                    <li><strong>Sandbox Mode (Active)</strong>: Simulated internally in Javascript. No charges are processed and no money moves. Excellent for local testing.</li>
-                                    <li><strong>Live Production</strong>: Configured via <code>gateway_config.json</code> in the project directory. Enter your publishable credentials, toggle <code>"mode": "production"</code>, and authorized client sweeps route directly to your merchant account balance.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="checkout-accordion">
-                            <button type="button" class="accordion-trigger" onclick="toggleAccordion('sandbox-acc')">
-                                <span>◆ SANDBOX TEST SUITE GUIDE</span>
-                                <span class="arrow">▼</span>
-                            </button>
-                            <div class="accordion-content" id="sandbox-acc">
-                                <p>To test client authorization hooks, use these mock gateway credentials:</p>
-                                <table class="test-table">
-                                    <tr>
-                                        <th>Card Number</th>
-                                        <td><code>4242 4242 4242 4242</code> (Stripe standard)</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Expiry Date</th>
-                                        <td>Any future date (e.g. <code>12/29</code>)</td>
-                                    </tr>
-                                    <tr>
-                                        <th>CVC / CVV</th>
-                                        <td>Any 3 digits (e.g. <code>123</code>)</td>
-                                    </tr>
-                                    <tr>
-                                        <th>PayPal Path</th>
-                                        <td>Click checkout to trigger a simulated token authorization.</td>
-                                    </tr>
-                                </table>
-                                <button type="button" class="btn-micro" onclick="autofillTestCard()">Auto-fill Test Card</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Processing overlay inside modal -->
-                    <div class="processing-state" id="processing-overlay">
-                        <div class="loader"></div>
-                        <h4 id="processing-step">Connecting to Payment Gateway...</h4>
-                        <p>Do not reload or close this frame.</p>
-                    </div>
-
-                    <!-- Success State inside modal -->
-                    <div class="success-state" id="success-overlay">
-                        <span class="success-icon">✓</span>
-                        <h3>UPLINK AUTHORIZED</h3>
-                        <p>Payment approved successfully. Your node is now registered in the global matrix.</p>
-                        <p id="success-email-notice" style="color: var(--accent); font-size: 0.85rem; margin-top: -5px; margin-bottom: 20px; font-weight: bold; min-height: 1.2rem;"></p>
-                        <div class="license-box">
-                            <span class="license-label">LICENSE KEY</span>
-                            <span class="license-key" id="provisioned-license-key">JVS-8A7B-9D2E-6C4F</span>
-                        </div>
-                        <div style="margin-top: 15px; margin-bottom: 5px; text-align: center;">
-                            <a href="https://docs.google.com/uc?export=download&id=1f27C0XFuB5GtZz-skqR4oRDgEgVhc_gf" class="price-btn" style="text-decoration: none; display: inline-block; background: var(--accent); color: black; font-weight: bold; width: 85%;" target="_blank">📥 DOWNLOAD WORKSTATION</a>
-                        </div>
-                        <button class="price-btn" onclick="closeCheckout()">Close Uplink Panel</button>
-                    </div>
-                </div>
+    <!-- Cookie & Tracking Consent Banner (GDPR / ePrivacy Compliant) -->
+    <div id="cookie-banner" class="cookie-banner" style="display:none;" role="region" aria-label="Cookie and Privacy Consent">
+        <div class="cookie-banner-content">
+            <div class="cookie-banner-text">
+                <h4>Privacy & Cookie Preferences</h4>
+                <p>We respect your privacy. J.A.R.V.I.S. uses essential local storage to remember your preferences. Optional website analytics are currently disabled. Interface fonts are loaded from Google Fonts upon page request. Learn more in our <a href="cookie-policy.html">Cookie Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            </div>
+            <div class="cookie-banner-actions">
+                <button type="button" class="cookie-btn cookie-btn-reject" onclick="handleCookieChoice('reject')">Reject Non-Essential</button>
+                <button type="button" class="cookie-btn cookie-btn-customize" onclick="openCookieModal()">Customize</button>
+                <button type="button" class="cookie-btn cookie-btn-accept" onclick="handleCookieChoice('accept_all')">Accept All</button>
             </div>
         </div>
     </div>
 
-    <!-- Floating Recent Purchase Toast -->
-    <div class="purchase-toast" id="purchase-toast">
-        <div class="toast-icon">🚀</div>
-        <div class="toast-body">
-            <span class="toast-title">Uplink Activated</span>
-            <span class="toast-text" id="toast-text">Developer in Munich deployed Pro Edition</span>
-            <span class="toast-time" id="toast-time">3 minutes ago</span>
+    <!-- Granular Cookie Settings Modal -->
+    <div id="cookie-modal" class="cookie-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
+        <div class="cookie-modal-card">
+            <div class="cookie-modal-header">
+                <h3 id="cookie-modal-title">Cookie & Tracking Settings</h3>
+                <button type="button" class="close-btn" onclick="closeCookieModal()" aria-label="Close Cookie Settings">×</button>
+            </div>
+            <div class="cookie-modal-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px;">Control which technologies are permitted. Strictly necessary storage is required to operate the site.</p>
+
+                <div class="cookie-category">
+                    <div class="cookie-cat-header">
+                        <div>
+                            <strong style="color: #fff;">Strictly Necessary Storage</strong> <span class="badge-essential">Always Active</span>
+                        </div>
+                    </div>
+                    <p class="cookie-cat-desc">Required for basic site navigation, remembering consent choices, and maintaining session state.</p>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="cookie-cat-header">
+                        <label for="cookie-cat-analytics" style="color: #fff; cursor: pointer;">
+                            <strong>Performance & Analytics (Optional - Inactive)</strong>
+                        </label>
+                        <input type="checkbox" id="cookie-cat-analytics" aria-label="Allow Performance and Analytics" style="cursor: pointer;">
+                    </div>
+                    <p class="cookie-cat-desc">Optional aggregated metrics. Analytics scripts are currently inactive as no production token is configured. Enabling this preference saves your choice without injecting third-party tracking beacons.</p>
+                </div>
+            </div>
+            <div class="cookie-modal-footer">
+                <button type="button" class="cookie-btn cookie-btn-reject" onclick="handleCookieChoice('reject')">Reject Non-Essential</button>
+                <button type="button" class="cookie-btn cookie-btn-accept" onclick="saveCustomCookiePreferences()">Save Preferences</button>
+            </div>
         </div>
     </div>
 
+    <!-- Floating Cookie Settings Button -->
+    <button type="button" id="cookie-reopen-btn" class="cookie-reopen-btn" style="display:none;" onclick="openCookieModal()" title="Manage Cookie Preferences" aria-label="Manage Cookie Preferences">
+        🍪 Cookie Preferences
+    </button>
+
     <!-- Main javascript logic -->
-    <script src="app.js?v=1.1.6"></script>
-    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dee1784a6a2b4c1ea147622c66262ed4"}'></script><!-- End Cloudflare Web Analytics -->
+    <script src="app.js?v=2.0.0"></script>
 </body>
 </html>

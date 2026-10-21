@@ -1,1 +1,4 @@
 downloads/
+gateway_config.local.json
+*.key
+*.env

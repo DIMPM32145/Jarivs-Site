@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie & Tracking Policy | J.A.R.V.I.S. (Aegis Core)</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .policy-container {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 40px;
+            background: rgba(13, 20, 38, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .policy-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .policy-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .policy-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .policy-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .policy-section {
+            margin-bottom: 32px;
+        }
+        .policy-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+            border-left: 3px solid var(--accent);
+            padding-left: 12px;
+        }
+        .policy-section p, .policy-section li {
+            color: #d1d5db;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .policy-section ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            font-size: 0.9rem;
+        }
+        .policy-table th, .policy-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .policy-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+        }
+        .policy-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .back-nav {
+            margin-bottom: 24px;
+        }
+        .back-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .back-nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span class="logo-accent">◆</span> J.A.R.V.I.S.</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#features">Architecture</a>
+                <a href="index.html#deployment">Deploy</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="cookie-policy.html" style="color: var(--accent);">Cookies</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="policy-container">
+        <div class="back-nav">
+            <a href="index.html">← Back to Main Page</a>
+        </div>
+
+        <div class="policy-header">
+            <h1>Cookie & Tracking Policy</h1>
+            <div class="policy-meta">
+                <strong>Effective Date:</strong> October 1, 2026 | <strong>Version:</strong> 2.0.0 (Cookie & Tracking Policy)
+            </div>
+        </div>
+
+        <div class="policy-box">
+            <strong>Project Information:</strong><br>
+            <strong>Maintainer:</strong> J.A.R.V.I.S. Maintainer (Free Personal Open-Source Project)<br>
+            <strong>Jurisdiction:</strong> Greece / European Union<br>
+            <strong>Project Repository & Inquiries:</strong> <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-</a>
+        </div>
+
+        <section class="policy-section">
+            <h2>1. Tracking Technologies Inventory</h2>
+            <p>We believe in minimal data footprint. We do not use third-party advertising cookies or cross-site tracking pixels.</p>
+
+            <table class="policy-table">
+                <thead>
+                    <tr>
+                        <th>Item / Name</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Purpose</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>cookie_consent</code></td>
+                        <td>localStorage</td>
+                        <td>Strictly Necessary</td>
+                        <td>Remembers your cookie preferences</td>
+                        <td>12 Months</td>
+                    </tr>
+                    <tr>
+                        <td><code>jarvis_token</code></td>
+                        <td>localStorage</td>
+                        <td>Strictly Necessary</td>
+                        <td>Authenticates local/remote web deck sessions</td>
+                        <td>24 Hours / Session</td>
+                    </tr>
+                    <tr>
+                        <td><code>Cloudflare Web Analytics</code></td>
+                        <td>Script Beacon</td>
+                        <td>Optional Analytics (Inactive)</td>
+                        <td>Aggregated metrics (currently inactive; no tracking beacon is loaded as no token is configured)</td>
+                        <td>Session (Prior Consent Required)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="policy-section">
+            <h2>2. Consent & User Control</h2>
+            <p>Analytics scripts are currently inactive on this website because no production analytics token is configured. If enabled in future versions, analytical scripts will not execute until you affirmatively click "Accept All" or enable Analytics in the cookie preference manager. Rejecting non-essential analytics ensures zero analytical beacons are run.</p>
+            <p>You can adjust your consent choices at any time by clicking the "Cookie Settings" button on any page or by clearing your browser storage.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2>3. External Web Fonts (Google Fonts)</h2>
+            <p>When you visit the website, your browser requests font files from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Fonts does not set or use cookies. However, because font assets are fetched upon initial page load to render interface typography, your browser connects directly to Google's content delivery network and transmits standard HTTP request headers (including your IP address). Rejecting analytics does not suppress font asset requests, as fonts are required for interface presentation.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><span class="logo-accent">◆</span> J.A.R.V.I.S. COGNITIVE NETWORK</div>
+            <p>Secure Command Matrix for Windows Platforms.</p>
+            <div class="footer-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="cookie-policy.html" style="color: var(--accent);">Cookie Policy</a>
+                <a href="index.html#faq">FAQ</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

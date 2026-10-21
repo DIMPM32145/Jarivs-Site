@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | J.A.R.V.I.S. (Aegis Core)</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .policy-container {
+            max-width: 960px;
+            margin: 120px auto 60px;
+            padding: 40px;
+            background: rgba(13, 20, 38, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .policy-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .policy-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .policy-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .policy-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .policy-section {
+            margin-bottom: 36px;
+        }
+        .policy-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+            border-left: 3px solid var(--accent);
+            padding-left: 12px;
+        }
+        .policy-section h3 {
+            color: var(--accent-2);
+            font-size: 1.05rem;
+            margin: 18px 0 8px;
+        }
+        .policy-section p, .policy-section li {
+            color: #d1d5db;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .policy-section ul {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 16px 0 24px;
+        }
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .policy-table th, .policy-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .policy-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+        .policy-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .badge-secure {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+        .back-nav {
+            margin-bottom: 24px;
+        }
+        .back-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .back-nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" style="color: inherit; text-decoration: none;"><span class="logo-accent">◆</span> J.A.R.V.I.S.</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#features">Architecture</a>
+                <a href="index.html#deployment">Deploy</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html" style="color: var(--accent);">Privacy</a>
+                <a href="cookie-policy.html">Cookies</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="policy-container">
+        <div class="back-nav">
+            <a href="index.html">← Back to Main Page</a>
+        </div>
+
+        <div class="policy-header">
+            <h1>Privacy Policy</h1>
+            <div class="policy-meta">
+                <strong>Effective Date:</strong> October 1, 2026 | <strong>Version:</strong> 2.2.0 (Privacy Policy)
+            </div>
+        </div>
+
+        <div class="policy-box">
+            <strong>Project & Privacy Information:</strong><br>
+            <strong>Maintainer:</strong> J.A.R.V.I.S. Maintainer (Free Personal Open-Source Project)<br>
+            <strong>Jurisdiction:</strong> Greece / European Union<br>
+            <strong>Project Repository & Inquiries:</strong> <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-</a>
+        </div>
+
+        <section class="policy-section">
+            <h2>1. Architecture & Privacy-by-Design</h2>
+            <p>J.A.R.V.I.S. (Aegis Core) is built on a <strong>local-first, privacy-by-design architecture</strong> (GDPR Article 25). By default, voice recognition, semantic vector memory, and model inference execute entirely on your workstation hardware using Ollama (e.g. Qwen 2.5, Llama 3.2). In default local operation, no voice audio, prompt streams, or files leave your machine.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2>2. Categories of Personal Data Processed</h2>
+            <p>Personal data is processed strictly across defined operational tiers:</p>
+            <h3>A. Local Workstation Data (Physical User Control)</h3>
+            <ul>
+                <li><strong>Local Profile & Settings:</strong> Display name, username, UI preferences, and configuration flags stored in <code>user_data/jarvis_settings.json</code>.</li>
+                <li><strong>Encrypted Credential Vault:</strong> All sensitive credentials, API keys, and email passwords are stored encrypted via Windows DPAPI or isolated AES keys (<code>.vault.enc</code>), never written in plaintext.</li>
+                <li><strong>Semantic Memory (Cortex):</strong> Conversation memories, project facts, and user preferences stored in <code>jarvis_cortex.json</code> and local SQLite/ChromaDB indices.</li>
+                <li><strong>Speech Synthesis Caches:</strong> Temporary audio files in <code>web/voice_cache/</code>.</li>
+                <li><strong>Local System Indices:</strong> File metadata indexed locally for quick launch operations (<code>data/file_index.db</code>).</li>
+            </ul>
+
+            <h3>B. Synchronized Cloud & Account Records</h3>
+            <ul>
+                <li><strong>Account Authentication:</strong> Username, display name, contact email address, cryptographic salt, and <strong>PBKDF2-HMAC-SHA256</strong> hash (600,000 iterations) stored in Google Firebase Realtime Database.</li>
+                <li><strong>License & Build Verification:</strong> Workstation identifier, edition label, and build timestamp. Earlier experimental development builds evaluated license key formats (e.g. <code>JVS-PRO-XXXX-XXXX</code>) and test session parameters.</li>
+                <li><strong>Device Identifier:</strong> A derived, irreversible hash (<code>jarvis_public_device_id:...</code>) used to enforce single-workstation activation without exposing raw hardware MAC/UUIDs.</li>
+            </ul>
+
+            <h3>C. Payment Processor Testing & Historical Scope</h3>
+            <ul>
+                <li>Earlier development stages of the codebase included experimental checkout configurations with <strong>Stripe, Inc.</strong> J.A.R.V.I.S. is distributed strictly as a free personal open-source project. The maintainer does not operate a commercial business, does not sell licenses, does not process active customer payments, and does not retain customer billing records. Third-party processor consoles operate under their respective retention policies for any test or prior developer transactions.</li>
+            </ul>
+
+            <h3>D. External Web Typography (Google Fonts)</h3>
+            <ul>
+                <li><strong>Network Request on Page Load:</strong> When accessing the website, your web browser downloads typeface files from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). To fulfill this asset request, your browser automatically transmits standard network request metadata, including your IP address and HTTP user-agent, to Google servers. Google Fonts does not place cookies. Because fonts are requested during initial HTML rendering, this asset request occurs before interaction with the cookie banner.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2>3. Legal Bases for Processing (GDPR Article 6)</h2>
+            <div class="table-responsive">
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Processing Activity</th>
+                            <th>Data Categories</th>
+                            <th>Legal Basis (GDPR Art. 6)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Software Delivery & License Activation</td>
+                            <td>Email, license key, derived device hash</td>
+                            <td><strong>Art. 6(1)(b) Contract</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Account Authentication & Profile Sync</td>
+                            <td>Username, password hash, email, settings</td>
+                            <td><strong>Art. 6(1)(b) Contract</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Historical Transaction Records</td>
+                            <td>Email, transaction ID, session reference</td>
+                            <td><strong>Art. 6(1)(f) Legitimate Interests</strong> (verifying historical support inquiries)</td>
+                        </tr>
+                        <tr>
+                            <td>Intrusion Prevention & Server Defense</td>
+                            <td>IP address, timestamp, failed attempts</td>
+                            <td><strong>Art. 6(1)(f) Legitimate Interests</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Optional Cloud AI Model Routing</td>
+                            <td>Prompts, dynamic context, API keys</td>
+                            <td><strong>Art. 6(1)(a) Consent</strong> (explicit opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td>Email Sentry Monitoring (Optional)</td>
+                            <td>IMAP credentials, incoming email metadata</td>
+                            <td><strong>Art. 6(1)(a) Consent</strong> (explicit opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td>Smart Home & Calendar Integrations</td>
+                            <td>Device tokens, calendar entries, appliance IDs</td>
+                            <td><strong>Art. 6(1)(a) Consent</strong> (explicit opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td>Threat Intelligence Scanning</td>
+                            <td>SHA-256 executable file hashes</td>
+                            <td><strong>Art. 6(1)(f) Legitimate Interests</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Website Typography Delivery</td>
+                            <td>HTTP request metadata (IP address, user-agent)</td>
+                            <td><strong>Art. 6(1)(f) Legitimate Interests</strong> (interface presentation)</td>
+                        </tr>
+                        <tr>
+                            <td>Website Performance Analytics</td>
+                            <td>Aggregate request telemetry (Cloudflare - Inactive)</td>
+                            <td><strong>Art. 6(1)(a) Consent</strong> (currently inactive; no beacons loaded)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2>4. AI Inference, Routing & Data Minimization</h2>
+            <p><strong>Local Inference (Default):</strong> J.A.R.V.I.S. defaults to <strong>Ollama</strong> running locally on your workstation hardware. In this mode, prompts, semantic memory embeddings, and code execution remain strictly on your local PC.</p>
+            <p><strong>Optional Cloud Routing & Privacy Safeguards:</strong> When you choose to configure external cloud AI providers (OpenAI, Groq, DeepSeek, Google Gemini, NVIDIA NIM, Deepgram, ElevenLabs), J.A.R.V.I.S. enforces automated data minimization controls (GDPR Art. 5(1)(c)):</p>
+            <ul>
+                <li><strong>Clipboard Exclusion:</strong> Clipboard text is stripped from cloud prompts by default unless <code>ALLOW_CLOUD_CLIPBOARD</code> is explicitly toggled on.</li>
+                <li><strong>OS Telemetry Exclusion:</strong> Active window titles and running applications are excluded by default unless <code>ALLOW_CLOUD_OS_TELEMETRY</code> is explicitly toggled on.</li>
+                <li><strong>Credential Scrubbing:</strong> Outgoing prompt contexts are filtered to prevent accidental transmission of API tokens or passwords.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2>5. Third-Party Processors & Infrastructure Providers</h2>
+            <p>The following external service providers support infrastructure and optional integrations:</p>
+            <div class="table-responsive">
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Provider</th>
+                            <th>Role / Purpose</th>
+                            <th>Data Disclosed</th>
+                            <th>Location</th>
+                            <th>Safeguards / Legal Basis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Google LLC (Google Fonts)</strong></td>
+                            <td>Interface web font stylesheet & binary delivery</td>
+                            <td>HTTP request metadata (IP address, browser user-agent)</td>
+                            <td>USA / Global CDN</td>
+                            <td>Google Cloud / Workspace Privacy Policy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stripe, Inc.</strong></td>
+                            <td>Experimental payment gateway integration (inactive; no commercial checkout or sales)</td>
+                            <td>Developer test session parameters (if configured)</td>
+                            <td>USA / Ireland</td>
+                            <td>EU Standard Contractual Clauses (SCCs), DPA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Render Services, Inc.</strong></td>
+                            <td>Cloud synchronization server hosting</td>
+                            <td>Account records, license keys, backup hashes</td>
+                            <td>USA / Global</td>
+                            <td>Render DPA, Standard Contractual Clauses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Firebase</strong></td>
+                            <td>Realtime database for sync & licenses</td>
+                            <td>Username, salt, password hash, license key</td>
+                            <td>EU / USA</td>
+                            <td>Google Cloud DPA, Standard Contractual Clauses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Apps Script / Gmail</strong></td>
+                            <td>Experimental webhook scripts (inactive; no commercial sales)</td>
+                            <td>Developer test payloads</td>
+                            <td>EU / USA</td>
+                            <td>Google Workspace DPA, Standard Contractual Clauses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cloudflare, Inc.</strong></td>
+                            <td>Optional reverse proxy tunnel & Web Analytics</td>
+                            <td>IP address, encrypted headers, visit counts</td>
+                            <td>USA / Global Edge</td>
+                            <td>Cloudflare DPA, EU-US Data Privacy Framework</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GitHub Pages</strong></td>
+                            <td>Static promo website & asset hosting</td>
+                            <td>Access logs (IP address, user agent)</td>
+                            <td>USA</td>
+                            <td>GitHub Privacy Statement, DPA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Apple Inc. (Optional)</strong></td>
+                            <td>iCloud CalDAV calendar synchronization</td>
+                            <td>Apple ID, app-specific password, calendar events</td>
+                            <td>USA / Global</td>
+                            <td>Apple Privacy Terms (User opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Voice Monkey (Optional)</strong></td>
+                            <td>Alexa smart home bridge integration</td>
+                            <td>Device tokens, routine slugs, announcement text</td>
+                            <td>USA</td>
+                            <td>Voice Monkey Privacy Terms (User opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BSH Hausgeräte GmbH (Optional)</strong></td>
+                            <td>Home Connect appliance control</td>
+                            <td>OAuth tokens, appliance status commands</td>
+                            <td>Germany / EU</td>
+                            <td>BSH Data Protection Notice (User opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abuse.ch MalwareBazaar</strong></td>
+                            <td>Threat intelligence executable hash lookups</td>
+                            <td>SHA-256 hashes of scanned executables</td>
+                            <td>Switzerland</td>
+                            <td>Swiss FADP / Adequacy Decision</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VirusTotal (Google)</strong></td>
+                            <td>Antivirus executable reputation lookups</td>
+                            <td>SHA-256 file hashes, user API key</td>
+                            <td>USA</td>
+                            <td>Google Cloud Terms (User opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DuckDuckGo, Inc.</strong></td>
+                            <td>Real-time web search queries</td>
+                            <td>Search query string (no IP/cookie tracking)</td>
+                            <td>USA</td>
+                            <td>DuckDuckGo Privacy Policy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>wttr.in (Optional)</strong></td>
+                            <td>Weather briefing forecast queries</td>
+                            <td>City name, client IP</td>
+                            <td>Germany / EU</td>
+                            <td>Open-source service (non-identifying)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LRCLIB (Optional)</strong></td>
+                            <td>Synchronized song lyrics retrieval</td>
+                            <td>Artist name, track title</td>
+                            <td>Global</td>
+                            <td>LRCLIB Terms (non-identifying)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OpenStreetMap (Nominatim)</strong></td>
+                            <td>Geocoding lookup queries</td>
+                            <td>Location query string</td>
+                            <td>EU / Global</td>
+                            <td>OpenStreetMap Foundation Privacy Policy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngrok, Inc. (Optional)</strong></td>
+                            <td>Secure remote mobile tunnel bridge</td>
+                            <td>Encrypted web traffic tunnels</td>
+                            <td>USA</td>
+                            <td>Ngrok Privacy Policy (User opt-in)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Telegram FZ-LLC (Optional)</strong></td>
+                            <td>Remote push notification alerts</td>
+                            <td>Alert text snippets, user bot token</td>
+                            <td>UAE / Global</td>
+                            <td>Telegram Privacy Policy (User opt-in)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2>6. Security Measures & Technical Safeguards</h2>
+            <p>Pursuant to GDPR Article 32, J.A.R.V.I.S. implements defense-in-depth safeguards:</p>
+            <ul>
+                <li><strong>Cryptographic Password Hashing:</strong> Master unlock passwords and user accounts are hashed using <strong>PBKDF2-HMAC-SHA256</strong> with <strong>600,000 iterations</strong> and 32-byte cryptographic salts (OWASP compliance).</li>
+                <li><strong>Encrypted Credential Vault:</strong> All sensitive credentials (SMTP passwords, third-party API keys) are stored encrypted via Windows DPAPI or isolated AES keys (<code>.vault.enc</code>), never in plaintext JSON.</li>
+                <li><strong>Strict Data Export Allowlist:</strong> In-app GDPR data exports (<code>export_user_data</code>) enforce an allowlist policy that unconditionally scrubs all credentials, tokens, and API keys.</li>
+                <li><strong>Loopback Network Default:</strong> The web interface binds strictly to <code>127.0.0.1</code> (loopback). Remote tunnels (Cloudflare, Ngrok) require affirmative user activation.</li>
+                <li><strong>WebSocket Authentication:</strong> Real-time duplex channels (<code>/ws/duplex</code>) enforce session token validation, frame size boundaries (5MB max), and instant closure of unauthenticated sockets.</li>
+                <li><strong>Bounded Security Auditing:</strong> Security audit logs (<code>security_audit.log</code>) use bounded rotation (5MB threshold, 3 backups) with automated credential regex sanitization.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2>7. Data Retention & Erasure Schedule</h2>
+            <div class="table-responsive">
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Data Category</th>
+                            <th>Storage Location</th>
+                            <th>Retention Duration</th>
+                            <th>Erasure Mechanism</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Local Chat & Semantic Memory</td>
+                            <td>User workstation (<code>jarvis_cortex.json</code>)</td>
+                            <td>Indefinite (local control)</td>
+                            <td>Purged via in-app command or file deletion</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud User Account</td>
+                            <td>Google Firebase, Render Cloud Server</td>
+                            <td>Until erasure request</td>
+                            <td>Permanently wiped via Art. 17 Erasure request</td>
+                        </tr>
+                        <tr>
+                            <td>Software License Records</td>
+                            <td>Google Firebase, Render Cloud Server</td>
+                            <td>Software support lifecycle</td>
+                            <td>Retained for build entitlements; email scrubbed upon account erasure</td>
+                        </tr>
+                        <tr>
+                            <td>Payment Processor Test Configurations</td>
+                            <td>Third-Party Developer Consoles</td>
+                            <td>Inactive test configurations</td>
+                            <td>Retained per third-party processor terms</td>
+                        </tr>
+                        <tr>
+                            <td>Security Audit Logs</td>
+                            <td>User workstation (<code>security_audit.log</code>)</td>
+                            <td>Bounded rotating log (5MB)</td>
+                            <td>Automatically rotated and purged at size limit</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2>8. Your Rights Under GDPR & Greek Law 4624/2019</h2>
+            <p>European Union data subjects possess the following rights under GDPR Articles 15–22:</p>
+            <ul>
+                <li><strong>Right of Access (Art. 15):</strong> Request a complete copy of personal records.</li>
+                <li><strong>Right to Rectification (Art. 16):</strong> Correct inaccurate personal data.</li>
+                <li><strong>Right to Erasure (Art. 17):</strong> Obtain complete erasure of cloud records and local memory.</li>
+                <li><strong>Right to Data Portability (Art. 20):</strong> Export your profile and preferences in structured JSON format via our sanitized allowlist exporter.</li>
+                <li><strong>Right to Object & Restriction (Art. 18, 21):</strong> Object to or limit specific processing routines.</li>
+                <li><strong>Right to Withdraw Consent (Art. 7(3)):</strong> Withdraw consent at any time for optional cloud AI, email sentry, or analytics features.</li>
+            </ul>
+            <p>You can execute in-app privacy tools directly in <code>Settings &gt; Privacy &amp; Compliance</code> or submit inquiries via our <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">official project issue tracker</a>.</p>
+
+            <p><strong>Supervisory Authority (Greece):</strong><br>
+            Hellenic Data Protection Authority (HDPA / Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα)<br>
+            Kifissias 1-3, 115 23 Athens, Greece | Web: <a href="https://www.dpa.gr" target="_blank" style="color: var(--accent);">www.dpa.gr</a> | Email: <code>contact@dpa.gr</code> | Tel: +30 210 6475600</p>
+        </section>
+
+        <section class="policy-section">
+            <h2>9. Protection of Children (COPPA & Greek Law 4624/2019)</h2>
+            <p>J.A.R.V.I.S. is not intended for children under 15 years of age in Greece (pursuant to Article 21 of Greek Law 4624/2019) or under 13/16 where applicable under GDPR Art. 8 and US COPPA. We do not knowingly solicit personal data from minors. If you believe a minor has registered an account, contact us immediately for immediate erasure.</p>
+        </section>
+
+        <section class="policy-section">
+            <h2>10. Project Inquiries & Privacy Communications</h2>
+            <p>For inquiries, access requests, or project privacy questions:<br>
+            <strong>Maintainer:</strong> J.A.R.V.I.S. Maintainer (Free Personal Open-Source Project)<br>
+            <strong>Primary Jurisdiction:</strong> Greece / European Union<br>
+            <strong>Privacy Communications:</strong> <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Official GitHub Issue Tracker</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><span class="logo-accent">◆</span> J.A.R.V.I.S. COGNITIVE NETWORK</div>
+            <p>Secure Command Matrix for Windows Platforms.</p>
+            <div class="footer-links">
+                <a href="privacy-policy.html" style="color: var(--accent);">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="cookie-policy.html">Cookie Policy</a>
+                <a href="index.html#faq">FAQ</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
