@@ -164,7 +164,7 @@ function initParticles() {
         let y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size * 2);
         let directionX = (Math.random() * 0.4) - 0.2;
         let directionY = (Math.random() * 0.4) - 0.2;
-        let color = 'rgba(0, 229, 255, 0.25)';
+        let color = 'rgba(107, 147, 214, 0.24)';
         
         particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
     }
@@ -181,7 +181,7 @@ function connectParticles() {
             
             if (distance < 150) {
                 opacityValue = 1 - (distance / 150);
-                ctx.strokeStyle = `rgba(0, 229, 255, ${opacityValue * 0.15})`;
+                ctx.strokeStyle = `rgba(107, 147, 214, ${opacityValue * 0.14})`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
@@ -280,12 +280,12 @@ function runCommand(cmd) {
         switch (cleanCmd) {
             case '/help':
                 appendToConsole("Available Commands:<br>" +
-                                "  <span style='color:#00E5FF'>/diagnose</span> - Runs local system diagnostic sweep<br>" +
-                                "  <span style='color:#00E5FF'>/sonar</span>    - Sweeps local area network for online devices<br>" +
-                                "  <span style='color:#00E5FF'>/swarm</span>    - Spawns multi-agent task execution swarm<br>" +
-                                "  <span style='color:#00E5FF'>/system</span>   - Queries host hardware specifications<br>" +
-                                "  <span style='color:#00E5FF'>/logs</span>    - Streams live core telemetry logs<br>" +
-                                "  <span style='color:#00E5FF'>/clear</span>    - Clears the terminal screen");
+                                "  <span style='color:#6B93D6'>/diagnose</span> - Runs local system diagnostic sweep<br>" +
+                                "  <span style='color:#6B93D6'>/sonar</span>    - Sweeps local area network for online devices<br>" +
+                                "  <span style='color:#6B93D6'>/swarm</span>    - Spawns multi-agent task execution swarm<br>" +
+                                "  <span style='color:#6B93D6'>/system</span>   - Queries host hardware specifications<br>" +
+                                "  <span style='color:#6B93D6'>/logs</span>    - Streams live core telemetry logs<br>" +
+                                "  <span style='color:#6B93D6'>/clear</span>    - Clears the terminal screen");
                 break;
             case '/clear':
                 consoleBody.innerHTML = '';
@@ -297,7 +297,7 @@ function runCommand(cmd) {
                     appendToConsole("[PASS] Semantic Memory Vector Store - Stable (142 nodes indexed)", 'success');
                     appendToConsole("[PASS] AI Office Suite Modules (systems/office) - Compiled & Ready", 'success');
                     appendToConsole("[WARN] Network Port exposed: Loopback mode ONLY (127.0.0.1)", 'error');
-                    appendToConsole("[PASS] Diagnostics Complete. Overall Score: <span style='color:#00E5FF'>A+ (98/100)</span>", 'output');
+                    appendToConsole("[PASS] Diagnostics Complete. Overall Score: <span style='color:#6B93D6'>A+ (98/100)</span>", 'output');
                 }, 500);
                 break;
             case '/sonar':
@@ -369,7 +369,7 @@ function runCommand(cmd) {
                 }, 500);
                 break;
             default:
-                appendToConsole(`Command not recognized: '${cmd}'. Type <span style='color:#00E5FF'>/help</span> for commands.`, 'error');
+                appendToConsole(`Command not recognized: '${cmd}'. Type <span style='color:#6B93D6'>/help</span> for commands.`, 'error');
                 break;
         }
     }, 200);
@@ -1037,7 +1037,7 @@ function runOfficeAction(action) {
                 if (bibSlot.innerHTML === '') {
                     bibSlot.innerHTML = `
                     <div class="bibliography-list" style="margin-top: 20px; border-top: 1px dashed rgba(0, 229, 255, 0.15); padding-top: 15px; animation: fadeIn 0.4s ease;">
-                        <h4 style="color:#00E5FF; font-size:12px; font-family:'Orbitron',sans-serif; margin-bottom:8px; font-weight:700;">◆ REFERENCES BIBLIOGRAPHY</h4>
+                        <h4 style="color:#6B93D6; font-size:12px; font-family:'Orbitron',sans-serif; margin-bottom:8px; font-weight:700;">◆ REFERENCES BIBLIOGRAPHY</h4>
                         <div style="font-size:10px; color:var(--text-muted); margin-bottom:4px;">[1] Stark, A. (2026). "OS-Level Local Cognitive Networks". Cortex Journal, 42(1), 12-28.</div>
                         <div style="font-size:10px; color:var(--text-muted);">[2] Jarvis System Engineering. "Overwatch Telemetry Diagnostics Loop" (v3.4.0-Build).</div>
                     </div>
@@ -1383,6 +1383,107 @@ document.addEventListener('DOMContentLoaded', () => {
             if (typeof closeCookieModal === 'function') closeCookieModal();
         }
     });
+
+    // 5. Studio 3D Scroll & Interactive Tilt Engine + Changelog Filter
+    initStudio3DScrollEngine();
 });
+
+function initStudio3DScrollEngine() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scroll3dCards = Array.from(document.querySelectorAll('.scroll-3d, .changelog-card'));
+    const tiltTargets = Array.from(document.querySelectorAll('.card, .changelog-card, #pioneer-specimen'));
+    const holoCore = document.getElementById('hero-holo-core');
+
+    // Interactive Changelog Filter Pills
+    const filterBtns = document.querySelectorAll('.changelog-filter-btn');
+    const clCards = document.querySelectorAll('.changelog-card');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter') || 'all';
+            let visibleIdx = 0;
+            clCards.forEach(card => {
+                const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                if (match) {
+                    card.classList.remove('is-hidden');
+                    if (!prefersReduced) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'perspective(1100px) rotateX(12deg) translateY(22px) scale(0.97)';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'perspective(1100px) rotateX(0deg) translateY(0px) scale(1)';
+                        }, visibleIdx * 55 + 20);
+                    }
+                    visibleIdx++;
+                } else {
+                    card.classList.add('is-hidden');
+                }
+            });
+        });
+    });
+
+    if (prefersReduced) return;
+
+    // Continuous 3D mouse-tilt + specular sheen on cards
+    tiltTargets.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 11;
+            const rotX = (0.5 - py) * 9;
+            el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            el.dataset.hovering = '1';
+            el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(10px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+            delete el.dataset.hovering;
+            el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+    });
+
+    // Scroll-linked 3D perspective depth driver
+    let ticking = false;
+    function update3DScroll() {
+        ticking = false;
+        const vh = window.innerHeight || 800;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+
+        if (holoCore) {
+            const heroProgress = Math.min(1, scrollY / (vh * 0.9));
+            const rotX = heroProgress * 28;
+            const rotY = heroProgress * -18;
+            const scale = 1 - heroProgress * 0.14;
+            const ty = heroProgress * 54;
+            holoCore.style.transform = `perspective(1100px) translateY(${ty.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+            holoCore.style.opacity = `${Math.max(0.2, 1 - heroProgress * 0.65).toFixed(2)}`;
+        }
+
+        scroll3dCards.forEach(el => {
+            if (el.classList.contains('is-hidden') || el.dataset.hovering === '1') return;
+            const rect = el.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.62)));
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const rotX = (1 - eased) * 14;
+            const ty = (1 - eased) * 28;
+            const scale = 0.95 + eased * 0.05;
+            el.style.opacity = `${Math.min(1, eased * 1.15).toFixed(2)}`;
+            el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) translateY(${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        });
+    }
+
+    function requestScrollFrame() {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update3DScroll);
+        }
+    }
+
+    window.addEventListener('scroll', requestScrollFrame, { passive: true });
+    window.addEventListener('resize', requestScrollFrame, { passive: true });
+    update3DScroll();
+}
 
 

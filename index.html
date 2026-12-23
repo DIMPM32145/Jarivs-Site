@@ -27,11 +27,11 @@
     <!-- Website Favicon Icon -->
     <link rel="icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts for High-Tech feel -->
+    <!-- Google Fonts for Refined Studio Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3.1.0">
 </head>
 <body>
 
@@ -55,6 +55,7 @@
                 <a href="#explorer">Interface</a>
                 <a href="#estimator">Calibrator</a>
                 <a href="#console">Terminal</a>
+                <a href="#changelog">Changelog</a>
                 <a href="#deployment">Deployment</a>
                 <button class="nav-btn" onclick="scrollToSection('deployment')">Deploy Node</button>
             </nav>
@@ -520,17 +521,17 @@
                         </div>
                     </div>
 
-                    <!-- Verified Action & Release Staging Notice -->
+                    <!-- Verified Action & Live Release Info -->
                     <div class="deployment-actions">
-                        <a href="https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-" target="_blank" rel="noopener noreferrer" class="btn btn-glowing manifest-btn">
-                            <span class="btn-icon">⚡</span> Access Source & Installation Guide
+                        <a href="https://github.com/DIMPM32145/Jarivs-Site/releases/latest/download/JARVIS_Setup.exe" target="_blank" rel="noopener noreferrer" class="btn btn-glowing manifest-btn">
+                            <span class="btn-icon">↓</span> Download J.A.R.V.I.S. v3.0.0 Installer
                         </a>
                     </div>
 
                     <div class="release-pending-notice" role="status">
-                        <div class="notice-badge">STAGING</div>
+                        <div class="notice-badge">LIVE RELEASE</div>
                         <div class="notice-body">
-                            <strong>v5.4.2 Standalone Release Asset:</strong> Direct compiled binary package is undergoing integrity validation. Once verified, official release assets and canonical SHA-256 signatures will be published on GitHub Releases.
+                            <strong>v3.0.0 Studio Release:</strong> Warm Obsidian redesign, 60fps animation engine, Hardware & Ollama preflight, Offline Only setup, Cloud BYOK, Ctrl+F search, Ctrl+V image paste, Edit & Resend, and Ed25519-signed auto-updates. <a href="https://github.com/DIMPM32145/Jarivs-Site/releases" target="_blank" rel="noopener noreferrer">View Releases</a>.
                         </div>
                     </div>
 
@@ -585,7 +586,7 @@
                             </svg>
                             <div class="specimen-title-block">
                                 <span class="specimen-designation">J.A.R.V.I.S. CORE ENGINE</span>
-                                <span class="specimen-edition">COMMUNITY EDITION // STAGED RELEASE</span>
+                                <span class="specimen-edition">COMMUNITY EDITION // v3.1.0 LIVE</span>
                             </div>
                         </div>
 
@@ -611,12 +612,138 @@
                         <div class="specimen-footer">
                             <div class="spec-hash-row">
                                 <span class="spec-hash-label">NODE SPECIFICATION:</span>
-                                <span class="spec-hash-code">SOURCE-AUDITABLE / STAGING</span>
+                                <span class="spec-hash-code">ED25519 SIGNED / VERIFIED</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Releases & Interactive Changelog Section -->
+    <section class="changelog-section" id="changelog">
+        <div class="section-header scroll-reveal fade-up">
+            <div class="badge" style="margin-bottom: 14px;">RELEASE TIMELINE</div>
+            <h2>What's New in <span class="gradient-text">v3.1.0 Studio</span></h2>
+            <p>A complete non-neon aesthetic overhaul, 60fps animation engine, instant 1-scan phone pairing, and everyday desktop superpowers.</p>
+        </div>
+
+        <div class="changelog-stats-strip scroll-reveal fade-up">
+            <div class="cl-stat-item">
+                <span class="cl-stat-value">v3.1.0</span>
+                <span class="cl-stat-label">Latest Release</span>
+            </div>
+            <div class="cl-stat-item">
+                <span class="cl-stat-value">20</span>
+                <span class="cl-stat-label">UIs Unified</span>
+            </div>
+            <div class="cl-stat-item">
+                <span class="cl-stat-value">0</span>
+                <span class="cl-stat-label">Neon Colors</span>
+            </div>
+            <div class="cl-stat-item">
+                <span class="cl-stat-value">1-Scan</span>
+                <span class="cl-stat-label">QR Phone Pairing</span>
+            </div>
+            <div class="cl-stat-item">
+                <span class="cl-stat-value">Ed25519</span>
+                <span class="cl-stat-label">Signed Updates</span>
+            </div>
+        </div>
+
+        <div class="changelog-filters scroll-reveal fade-up" role="tablist" aria-label="Filter changelog">
+            <button class="changelog-filter-btn active" data-filter="all" type="button">All</button>
+            <button class="changelog-filter-btn" data-filter="ui" type="button">UI Redesign</button>
+            <button class="changelog-filter-btn" data-filter="onboarding" type="button">Onboarding &amp; AI</button>
+            <button class="changelog-filter-btn" data-filter="chat" type="button">Chat UX</button>
+            <button class="changelog-filter-btn" data-filter="mobile" type="button">Mobile &amp; Speed</button>
+            <button class="changelog-filter-btn" data-filter="security" type="button">Security &amp; Fixes</button>
+        </div>
+
+        <div class="changelog-grid">
+            <article class="changelog-card scroll-3d" data-category="ui">
+                <div class="cl-card-header">
+                    <span class="release-badge latest">v3.1.0</span>
+                    <span class="cl-card-tag">UI Redesign</span>
+                </div>
+                <h3>Studio Design System &amp; Zero Neon</h3>
+                <ul>
+                    <li>Purged every legacy neon hex across <strong>all 20 UI modules</strong> (Main Chat, Settings, Ops Center, Health HUD, Vision Forge, Widget Canvas, Dynamic Island, Login).</li>
+                    <li>Unified <strong>Warm Obsidian</strong> (<code>#0E0F12</code>), Cobalt-Slate (<code>#6B93D6</code>), and <strong>Warm Carbon</strong> champagne-gold (<code>#C5A47E</code>).</li>
+                    <li>Solid studio opacity (<code>1.0</code> default) with full <strong>live theme recoloring</strong> for existing chat bubbles and starter cards.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="mobile">
+                <div class="cl-card-header">
+                    <span class="release-badge latest">v3.1.0</span>
+                    <span class="cl-card-tag">Mobile &amp; Speed</span>
+                </div>
+                <h3>Live LAN Rebind &amp; 1-Scan QR Pairing</h3>
+                <ul>
+                    <li>Toggle <strong>Allow LAN Mobile Access (Wi-Fi)</strong> inside the Pair modal to rebind live between <code>127.0.0.1</code> and <code>0.0.0.0</code> — zero restart.</li>
+                    <li>Built-in <code>expo-camera</code> QR scanner in <strong>Jarvis Mobile</strong> authenticates with PIN and connects in one scan.</li>
+                    <li>Lazy-loaded <code>matplotlib</code>, <code>pygame</code>, <code>telebot</code>, <code>pydub</code>, and <code>speech_recognition</code> for dramatically faster cold boot.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="ui">
+                <div class="cl-card-header">
+                    <span class="release-badge">v3.0.0</span>
+                    <span class="cl-card-tag">UI Redesign</span>
+                </div>
+                <h3>60fps Motion Engine &amp; Focus Canvas</h3>
+                <ul>
+                    <li>New cubic ease-out hover transitions, <strong>Breathing Status Dot</strong>, 5-bar harmonic thinking wave, and staggered starter card reveal.</li>
+                    <li>Collapsible 280px <strong>Vitals</strong> telemetry sidebar toggled from the top bar so chat spans full width by default.</li>
+                    <li>Streamlined 48px chrome with crisp typographic symbols and time-of-day editorial greetings.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="onboarding">
+                <div class="cl-card-header">
+                    <span class="release-badge">v3.0.0</span>
+                    <span class="cl-card-tag">Onboarding &amp; AI</span>
+                </div>
+                <h3>Hardware Preflight, BYOK &amp; Offline Mode</h3>
+                <ul>
+                    <li>Auto-detects RAM, NVIDIA VRAM, and Ollama models with hardware-fit badges and starter model recommendations.</li>
+                    <li>First-run <strong>Cloud API (BYOK)</strong> support (OpenAI, Gemini, Groq, DeepSeek, NVIDIA NIM) stored in the encrypted vault.</li>
+                    <li>1-click <strong>Offline Only</strong> setup mode plus 3 selectable <strong>Assistant Personas</strong> (Classic, Professional, Concise Developer).</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="chat">
+                <div class="cl-card-header">
+                    <span class="release-badge">v3.0.0</span>
+                    <span class="cl-card-tag">Chat UX</span>
+                </div>
+                <h3>Power-User Chat Superpowers</h3>
+                <ul>
+                    <li>Slide-down <strong>In-Chat Search (<code>Ctrl+F</code>)</strong> with live match counter, plus live sidebar conversation filtering.</li>
+                    <li><strong><code>Ctrl+V</code> screenshot paste</strong> with thumbnail chips, inline <strong>Edit &amp; Resend</strong>, and 1-click <strong>Regenerate</strong>.</li>
+                    <li><strong>Export Chat to Markdown (<code>/export</code>)</strong>, <strong>Ask About Clipboard (<code>/clipboard</code>)</strong>, and 2-second Mic &amp; Speaker check.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="security">
+                <div class="cl-card-header">
+                    <span class="release-badge">v3.0.0</span>
+                    <span class="cl-card-tag">Security &amp; Fixes</span>
+                </div>
+                <h3>Autonomy Modes &amp; 11 Critical Fixes</h3>
+                <ul>
+                    <li>Selectable <strong>Safety Modes</strong>: Ask Before Acting, Balanced (default), and Autonomous (all audited).</li>
+                    <li>Fixed 5-day lockout bug, SMTP plaintext leak, discarded <code>WEB_PIN</code>, raw JSON offline errors, and Telegram/IMAP auth retry spam loops.</li>
+                    <li>Fixed Windows <code>Alt+Space</code> collision (now <code>Ctrl+Alt+Space</code>), native <code>.lnk</code> shortcuts, and complete <code>main.spec</code> asset bundling.</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="changelog-cta scroll-reveal fade-up">
+            <a href="https://github.com/DIMPM32145/Jarivs-Site/releases/latest/download/JARVIS_Setup.exe" class="btn btn-glowing" target="_blank" rel="noopener noreferrer">Download Latest Installer</a>
+            <a href="https://github.com/DIMPM32145/Jarivs-Site/releases" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View All GitHub Releases</a>
         </div>
     </section>
 
@@ -768,6 +895,6 @@
     </button>
 
     <!-- Main javascript logic -->
-    <script src="app.js?v=2.0.0"></script>
+    <script src="app.js?v=3.1.0"></script>
 </body>
 </html>
