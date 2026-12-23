@@ -2981,3 +2981,116 @@ code, .spec-hash-code, .quickstart-box code {
         transition: none !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THREE.JS 3D STARK-STYLE LAB CANVAS & CHAPTER RAIL HUD
+   ══════════════════════════════════════════════════════════════════════════ */
+#stark-3d-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.webgl-active #stark-3d-canvas {
+    opacity: 1;
+}
+
+body.webgl-active #cortex-canvas {
+    opacity: 0 !important;
+    transition: opacity 0.7s ease;
+}
+
+body.webgl-active section,
+body.webgl-active .features-grid,
+body.webgl-active .pipeline-section,
+body.webgl-active .explorer-section,
+body.webgl-active .estimator-section,
+body.webgl-active .console-section,
+body.webgl-active .deployment-section,
+body.webgl-active .changelog-section,
+body.webgl-active .faq-section {
+    background: transparent !important;
+}
+
+body.webgl-active .hero-graphic .holo-core {
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+body.webgl-active .card,
+body.webgl-active .changelog-card,
+body.webgl-active .cl-stat-item,
+body.webgl-active .faq-item {
+    background: rgba(15, 17, 23, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Minimalist Right-Edge Chapter Rail */
+.cinema-rail {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.cinema-rail-item {
+    background: rgba(14, 15, 18, 0.58);
+    border: 1px solid rgba(38, 42, 53, 0.85);
+    color: rgba(139, 146, 160, 0.85);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-rail-item span {
+    color: rgba(197, 164, 126, 0.72);
+    margin-right: 4px;
+}
+
+.cinema-rail-item:hover {
+    color: #ECEEF2;
+    border-color: rgba(107, 147, 214, 0.55);
+}
+
+.cinema-rail-item.active {
+    color: #ECEEF2;
+    border-color: rgba(197, 164, 126, 0.75);
+    background: rgba(24, 27, 34, 0.86);
+    padding-right: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.cinema-cam-readout {
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: rgba(107, 147, 214, 0.85);
+    padding: 4px 8px;
+    background: rgba(14, 15, 18, 0.55);
+    border-radius: 6px;
+    border: 1px solid rgba(38, 42, 53, 0.6);
+}
+
+@media (max-width: 960px) {
+    .cinema-rail {
+        display: none;
+    }
+}

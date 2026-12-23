@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3.1.0">
+    <link rel="stylesheet" href="styles.css?v=3.2.0">
 </head>
 <body>
 
@@ -40,8 +40,20 @@
         <div class="scroll-progress-bar" id="scroll-indicator"></div>
     </div>
 
-    <!-- Background Particle Canvas representing the Cortex Grid -->
+    <!-- Cinematic WebGL 3D Stark-Style Lab & Volumetric J.A.R.V.I.S. Core -->
+    <canvas id="stark-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Background Particle Canvas (Graceful 2D Fallback) -->
     <canvas id="cortex-canvas"></canvas>
+
+    <!-- Minimalist Right-Edge Cinematic Scroll Chapter Rail -->
+    <aside class="cinema-rail" aria-label="3D Scene Chapters">
+        <button class="cinema-rail-item active" type="button"><span>01</span> LAB</button>
+        <button class="cinema-rail-item" type="button"><span>02</span> CORE</button>
+        <button class="cinema-rail-item" type="button"><span>03</span> CORTEX</button>
+        <button class="cinema-rail-item" type="button"><span>04</span> DEPLOY</button>
+        <div class="cinema-cam-readout" id="cinema-cam-z">Z 14.5M</div>
+    </aside>
 
     <!-- Header Navigation -->
     <header class="navbar">
@@ -895,6 +907,8 @@
     </button>
 
     <!-- Main javascript logic -->
-    <script src="app.js?v=3.1.0"></script>
+    <script src="app.js?v=3.2.0"></script>
+    <!-- Three.js 3D Scroll-Driven Stark Lab Scene -->
+    <script type="module" src="studio3d.js?v=3.2.0"></script>
 </body>
 </html>
