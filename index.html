@@ -62,14 +62,14 @@
                 <span class="logo-accent">◆</span> J.A.R.V.I.S.
             </div>
             <nav class="nav-links">
-                <a href="#features">Architecture</a>
-                <a href="#pipeline">Pipeline</a>
+                <a href="#features">Features</a>
+                <a href="#pipeline">How it works</a>
                 <a href="#explorer">Interface</a>
-                <a href="#estimator">Calibrator</a>
-                <a href="#console">Terminal</a>
+                <a href="#estimator">Hardware</a>
+                <a href="#console">Demo</a>
                 <a href="#changelog">Changelog</a>
-                <a href="#deployment">Deployment</a>
-                <button class="nav-btn" onclick="scrollToSection('deployment')">Deploy Node</button>
+                <a href="#deployment">Download</a>
+                <button class="nav-btn" onclick="scrollToSection('deployment')">Download</button>
             </nav>
         </div>
     </header>
@@ -77,14 +77,14 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="badge scroll-reveal fade-up">OS-LEVEL LOCAL COGNITIVE CORE</div>
-            <h1 class="scroll-reveal fade-up-delay-1">Deploy the Ultimate <span class="gradient-text">Local AI Assistant</span></h1>
+            <div class="badge scroll-reveal fade-up">WINDOWS 10 &amp; 11 · 100% LOCAL · FREE</div>
+            <h1 class="scroll-reveal fade-up-delay-1">Your PC, <span class="gradient-text">on autopilot.</span></h1>
             <p class="hero-subtitle scroll-reveal fade-up-delay-2">
-                A secure, multi-threaded AI operating system for Windows. Combines offline wake word voice streaming, SQLite3 semantic vector memory recall, and a modular Office Suite natively.
+                Control your screen, summarize YouTube videos, manage Wi-Fi devices, and run local AI models — privately on your Windows PC, with no subscriptions.
             </p>
             <div class="hero-actions scroll-reveal fade-up-delay-3">
-                <button class="btn btn-glowing" onclick="scrollToSection('deployment')">Deploy Community Node</button>
-                <button class="btn btn-outline" onclick="scrollToSection('console')">Launch Live CLI</button>
+                <button class="btn btn-glowing" onclick="scrollToSection('deployment')">Download for Windows</button>
+                <button class="btn btn-outline" onclick="scrollToSection('console')">Try Interactive Demo</button>
             </div>
         </div>
         <!-- Holographic Central Core Graphic -->
@@ -102,29 +102,29 @@
     <!-- Features Overview cards (with 3D Perspective Roll) -->
     <section class="features-grid" id="features">
         <div class="section-header scroll-reveal fade-up">
-            <h2>Under the Hood: Subsystem Architecture</h2>
-            <p>J.A.R.V.I.S. bypasses cloud latency and API subscription locks by executing models and database sweeps locally.</p>
+            <h2>Built for everyday speed.</h2>
+            <p>Everything runs locally on your own hardware via Ollama — no API fees, no cloud lock-in, and instant responses.</p>
         </div>
         <div class="cards-container">
             <div class="card scroll-reveal scroll-3d">
-                <div class="card-icon">🎙️</div>
-                <h3>Offline Voice Matrix</h3>
-                <p>Natively streams microphone input via PyAudio, utilizing local <strong>openwakeword</strong> engine models. If internet connection drops, falls back instantly to offline TTS voice synthesis.</p>
+                <div class="card-icon">🖱️</div>
+                <h3>Autonomous Screen Control</h3>
+                <p>Tell J.A.R.V.I.S. what to do on your screen or in a game. Built-in mouse-takeover pause and a global <code>ESC</code> kill switch keep you in control.</p>
             </div>
             <div class="card scroll-reveal scroll-3d">
-                <div class="card-icon">🧠</div>
-                <h3>Semantic Memory Core</h3>
-                <p>Employs local <strong>nomic-embed-text</strong> models for text indexing. Logs preferences, schedules, and codebases into a threaded SQLite3 store with secure transaction memory locking.</p>
+                <div class="card-icon">🗂️</div>
+                <h3>15 Interactive Chat Cards</h3>
+                <p>Live weather curves, ticking countdown timers, crypto and stock charts, OpenStreetMap views, YouTube chapter jumps, and media controls right inside chat.</p>
             </div>
             <div class="card scroll-reveal scroll-3d">
-                <div class="card-icon">📝</div>
-                <h3>Modular Office Suite</h3>
-                <p>A decoupled package (<code>systems/office</code>) running Word, Excel, and PDF. Supports active-column formula sums, automated citations scanning, and Math rendering via matplotlib.</p>
+                <div class="card-icon">▶️</div>
+                <h3>YouTube &amp; Web Intelligence</h3>
+                <p>Paste any YouTube link for a full-video summary with clickable timestamps, then ask about any exact minute — with zero disk bloat.</p>
             </div>
             <div class="card scroll-reveal scroll-3d">
-                <div class="card-icon">🛰️</div>
-                <h3>Overwatch Automation</h3>
-                <p>Manages background automation loops via the <code>chronos_daemon</code>, executes scheduled PowerShell tasks, and monitors local workstation health without external cloud reliance.</p>
+                <div class="card-icon">📡</div>
+                <h3>Wi-Fi Mesh &amp; Acoustic Triggers</h3>
+                <p>Discover and control LAN devices from a built-in radar, or trigger custom routines hands-free with a double clap.</p>
             </div>
         </div>
     </section>
@@ -132,8 +132,8 @@
     <!-- Interactive Core Pipeline Visualizer -->
     <section class="pipeline-section" id="pipeline">
         <div class="section-header scroll-reveal fade-up">
-            <h2>Core Cognitive Pipeline Flow</h2>
-            <p>Hover or click on any pipeline node to inspect real-time local execution routing and active hooks.</p>
+            <h2>How J.A.R.V.I.S. works</h2>
+            <p>Click any step to see how voice, memory, and local tools connect on your machine.</p>
         </div>
         
         <div class="pipeline-container scroll-reveal scale-in">
@@ -198,8 +198,8 @@
     <!-- Tabbed Feature Explorer (Interactive GUI Mockups) -->
     <section class="explorer-section" id="explorer">
         <div class="section-header scroll-reveal fade-up">
-            <h2>Subsystem GUI Panels</h2>
-            <p>Visual overlays designed in Python's CustomTkinter interface, rendered with responsive styling.</p>
+            <h2>Inside the app</h2>
+            <p>A native Windows desktop interface built with a zero-neon dark studio theme and live Dynamic Island pill.</p>
         </div>
         <div class="explorer-container scroll-reveal scale-in">
             <!-- Tabs Navigation -->
@@ -249,7 +249,7 @@
                                 </div>
                                 <div class="office-canvas">
                                     <div class="canvas-page" id="office-canvas-page">
-                                        <h3 style="color:#00E5FF">1. Executive Summary</h3>
+                                        <h3 style="color:#6B93D6">1. Executive Summary</h3>
                                         <p>The vector memory locks during write cycles. Local embeddings run concurrently. Swarm agents execute self-healing steps if commands crash...</p>
                                         <p style="font-size:11px; color:#f59e0b; margin-top:20px;">[1] J.A.R.V.I.S. Architectural Sweep Report (2026).</p>
                                         
@@ -488,67 +488,67 @@
         </div>
     </section>
 
-    <!-- Community Deployment & Specimen Section -->
+    <!-- Download & Release Section -->
     <section class="deployment-section" id="deployment">
         <div class="section-header scroll-reveal fade-up">
-            <div class="badge">J.A.R.V.I.S. // COMMUNITY EDITION</div>
-            <h2>Genesis Release Staging</h2>
-            <p>Open-source local AI workstation assistant for Windows. Powered by local LLMs via Ollama, local voice matrix, and auditable Python source.</p>
+            <div class="badge">WINDOWS DESKTOP APP</div>
+            <h2>Download J.A.R.V.I.S.</h2>
+            <p>Free for Windows 10 and 11. Runs locally with Ollama, signed with Ed25519, and updates automatically.</p>
         </div>
 
         <div class="deployment-container">
-            <!-- Left: Deployment Manifest & Source / Staging Actions -->
+            <!-- Left: Installer Card & Specs -->
             <div class="deployment-manifest scroll-reveal slide-left">
                 <div class="manifest-card">
                     <div class="manifest-header">
-                        <span class="manifest-tag">SPECIFICATION</span>
-                        <span class="manifest-status">STAGING</span>
+                        <span class="manifest-tag">WINDOWS INSTALLER</span>
+                        <span class="manifest-status">v2026.1.1 READY</span>
                     </div>
-                    <h3 class="manifest-title">Workstation Node Manifest</h3>
+                    <h3 class="manifest-title">Everything in one desktop app</h3>
                     <p class="manifest-desc">
-                        Full local-first cognitive architecture. Designed for local reasoning via Ollama, local vector memory, and auditable open-source tooling.
+                        Install in under a minute. Connect your own local Ollama models and start automating your desktop right away.
                     </p>
 
                     <ul class="manifest-features">
-                        <li><span class="feat-bullet">◆</span> <strong>Full Duplex Voice Matrix:</strong> Continuous listening, wake word detection, and zero-latency local TTS synthesis.</li>
-                        <li><span class="feat-bullet">◆</span> <strong>Living SQLite Vector Cortex:</strong> 3-tier semantic recall, episodic timeline logging, and active fact extraction.</li>
-                        <li><span class="feat-bullet">◆</span> <strong>The Architect Canvas:</strong> Visual 3D drag-and-drop workspace for building system routines and node pipelines.</li>
-                        <li><span class="feat-bullet">◆</span> <strong>Phantom Nexus Multi-Agent Swarms:</strong> Parallel autonomous agents executing long-running ReAct loops.</li>
-                        <li><span class="feat-bullet">◆</span> <strong>Cyber Sentry Shell Watchdog:</strong> Real-time heuristic safety checks preventing destructive terminal execution.</li>
-                        <li><span class="feat-bullet">◆</span> <strong>Dynamic Island HUD:</strong> Floating top-of-screen status pills, active timers, and execution alerts.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>15 Interactive Studio Cards:</strong> Weather, live timers, YouTube chapters, market charts, maps, vitals, and media controls inline.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Autonomous Screen &amp; Game Control:</strong> Local vision-guided mouse and keyboard automation with instant <code>ESC</code> stop.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>YouTube Summarizer &amp; Minute Q&amp;A:</strong> Whole-video summaries and on-demand timestamp answers with zero API keys.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Wi-Fi Device Mesh &amp; Double-Clap:</strong> Discover LAN devices, wake PCs, and trigger routines with acoustic detection.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Local Voice &amp; Dynamic Island:</strong> Offline wake word, interruptible speech, and a floating top-of-screen media &amp; timer pill.</li>
+                        <li><span class="feat-bullet">◆</span> <strong>Private &amp; Signed Updates:</strong> Encrypted local credential vault, 100% local Ollama support, and Ed25519-verified updates.</li>
                     </ul>
 
                     <div class="manifest-specs-box">
                         <div class="spec-row">
-                            <span class="spec-key">Target Platform:</span>
-                            <span class="spec-val">Microsoft Windows 10 / 11 (64-bit)</span>
+                            <span class="spec-key">Platform:</span>
+                            <span class="spec-val">Windows 10 / 11 (64-bit)</span>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-key">Inference Host:</span>
-                            <span class="spec-val">Ollama (100% Local Inference)</span>
+                            <span class="spec-key">AI Engine:</span>
+                            <span class="spec-val">Ollama (100% Local)</span>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-key">Hardware Minimum:</span>
-                            <span class="spec-val">8GB RAM (16GB+ & Dedicated GPU Recommended)</span>
+                            <span class="spec-key">Requirements:</span>
+                            <span class="spec-val">8 GB RAM (16 GB+ &amp; GPU recommended)</span>
                         </div>
                     </div>
 
                     <!-- Verified Action & Live Release Info -->
                     <div class="deployment-actions">
                         <a href="https://github.com/DIMPM32145/Jarivs-Site/releases/latest/download/JARVIS_Setup.exe" target="_blank" rel="noopener noreferrer" class="btn btn-glowing manifest-btn">
-                            <span class="btn-icon">↓</span> Download J.A.R.V.I.S. v2026.1.1 Installer
+                            <span class="btn-icon">↓</span> Download for Windows (v2026.1.1)
                         </a>
                     </div>
 
                     <div class="release-pending-notice" role="status">
-                        <div class="notice-badge">LIVE RELEASE</div>
+                        <div class="notice-badge">LATEST</div>
                         <div class="notice-body">
-                            <strong>v2026.1.1 Release:</strong> 15 Interactive Inline Studio Cards, YouTube Summarizer &amp; Minute Q&amp;A, Autonomous Screen &amp; Game Control, Wi-Fi Device Mesh, Double-Clap Protocols, live streaming, persistent theme-aware cards, and Ed25519-signed auto-updates. <a href="https://github.com/DIMPM32145/Jarivs-Site/releases" target="_blank" rel="noopener noreferrer">View Releases</a>.
+                            <strong>v2026.1.1:</strong> Adds YouTube summaries with clickable timestamps, live streaming, persistent theme-aware cards, Dynamic Island upgrades, and 12 bug fixes. <a href="https://github.com/DIMPM32145/Jarivs-Site/releases" target="_blank" rel="noopener noreferrer">View all releases</a>.
                         </div>
                     </div>
 
                     <div class="terminal-quickstart">
-                        <span class="quickstart-label">DEVELOPER QUICKSTART:</span>
+                        <span class="quickstart-label">BUILD FROM SOURCE:</span>
                         <div class="quickstart-box">
                             <code>git clone https://github.com/DIMPM32145/Aegis-Assistant-Project-J.A.R.V.I.S.-.git</code>
                         </div>
@@ -556,10 +556,10 @@
                 </div>
             </div>
 
-            <!-- Right: The Aerospace Specimen Tag -->
+            <!-- Right: Release Spec Card -->
             <div class="specimen-stage-wrapper scroll-reveal slide-right">
                 <div class="specimen-stage" id="specimen-stage">
-                    <div class="specimen-card" id="pioneer-specimen" tabindex="0" role="region" aria-label="J.A.R.V.I.S. Aerospace Specimen Tag">
+                    <div class="specimen-card" id="pioneer-specimen" tabindex="0" role="region" aria-label="J.A.R.V.I.S. Release Spec Card">
                         <!-- Dynamic Specular Glare -->
                         <div class="specimen-glare" id="specimen-glare" aria-hidden="true"></div>
 
@@ -571,10 +571,10 @@
 
                         <div class="specimen-header">
                             <div class="specimen-id-group">
-                                <span class="specimen-plate-label">DATA-PLATE</span>
-                                <span class="specimen-serial">SPEC: WIN-64-LOCAL</span>
+                                <span class="specimen-plate-label">WINDOWS 64-BIT</span>
+                                <span class="specimen-serial">v2026.1.1</span>
                             </div>
-                            <span class="specimen-status-badge">COMMUNITY NODE</span>
+                            <span class="specimen-status-badge">FREE &amp; LOCAL</span>
                         </div>
 
                         <div class="specimen-core-graphic">
@@ -582,14 +582,14 @@
                             <svg class="specimen-insignia" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <!-- Outer Segmented Circle with Precision Tick Lines -->
                                 <circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6" />
-                                <circle cx="80" cy="80" r="54" stroke="rgba(0, 229, 255, 0.4)" stroke-width="1" />
+                                <circle cx="80" cy="80" r="54" stroke="rgba(107, 147, 214, 0.45)" stroke-width="1" />
                                 <!-- Inscribed Concentric Hexagon -->
                                 <polygon points="80,36 118,58 118,102 80,124 42,102 42,58" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none" />
                                 <!-- Inscribed Triangle Pointing Downward into Core -->
-                                <polygon points="80,116 52,66 108,66" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0, 229, 255, 0.05)" />
+                                <polygon points="80,116 52,66 108,66" stroke="#6B93D6" stroke-width="1.5" fill="rgba(107, 147, 214, 0.08)" />
                                 <!-- Precision Center Reticle -->
                                 <circle cx="80" cy="80" r="14" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-                                <circle cx="80" cy="80" r="5" fill="#f59e0b" />
+                                <circle cx="80" cy="80" r="5" fill="#C5A47E" />
                                 <!-- Crosshair Hairlines -->
                                 <line x1="80" y1="20" x2="80" y2="30" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
                                 <line x1="80" y1="130" x2="80" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
@@ -597,34 +597,34 @@
                                 <line x1="130" y1="80" x2="140" y2="80" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
                             </svg>
                             <div class="specimen-title-block">
-                                <span class="specimen-designation">J.A.R.V.I.S. CORE ENGINE</span>
-                                <span class="specimen-edition">COMMUNITY EDITION // v2026.1.1 LIVE</span>
+                                <span class="specimen-designation">J.A.R.V.I.S. DESKTOP</span>
+                                <span class="specimen-edition">WINDOWS RELEASE · v2026.1.1</span>
                             </div>
                         </div>
 
                         <div class="specimen-data-grid">
                             <div class="spec-cell">
-                                <span class="spec-label">ARCHITECTURE</span>
-                                <span class="spec-val">LOCAL WORKSTATION HOST</span>
+                                <span class="spec-label">RUNS ON</span>
+                                <span class="spec-val">WINDOWS 10 &amp; 11</span>
                             </div>
                             <div class="spec-cell">
-                                <span class="spec-label">EXECUTION</span>
-                                <span class="spec-val">REACT AGENTIC LOOP</span>
+                                <span class="spec-label">AI MODELS</span>
+                                <span class="spec-val">OLLAMA (LOCAL)</span>
                             </div>
                             <div class="spec-cell">
-                                <span class="spec-label">MEMORY CORTEX</span>
-                                <span class="spec-val">SQLITE3 VECTOR DB</span>
+                                <span class="spec-label">MEMORY</span>
+                                <span class="spec-val">LOCAL SQLITE DB</span>
                             </div>
                             <div class="spec-cell">
-                                <span class="spec-label">LICENSE STATUS</span>
-                                <span class="spec-val highlight-free">COMMUNITY ARCHITECTURE</span>
+                                <span class="spec-label">PRICE</span>
+                                <span class="spec-val highlight-free">FREE FOREVER</span>
                             </div>
                         </div>
 
                         <div class="specimen-footer">
                             <div class="spec-hash-row">
-                                <span class="spec-hash-label">NODE SPECIFICATION:</span>
-                                <span class="spec-hash-code">ED25519 SIGNED / VERIFIED</span>
+                                <span class="spec-hash-label">SIGNING:</span>
+                                <span class="spec-hash-code">ED25519 VERIFIED</span>
                             </div>
                         </div>
                     </div>
@@ -636,9 +636,9 @@
     <!-- Releases & Interactive Changelog Section -->
     <section class="changelog-section" id="changelog">
         <div class="section-header scroll-reveal fade-up">
-            <div class="badge" style="margin-bottom: 14px;">RELEASE TIMELINE</div>
-            <h2>What's New in <span class="gradient-text">v2026.1.1</span></h2>
-            <p>A complete non-neon aesthetic overhaul, 60fps animation engine, instant 1-scan phone pairing, and everyday desktop superpowers.</p>
+            <div class="badge" style="margin-bottom: 14px;">CHANGELOG</div>
+            <h2>What's new in <span class="gradient-text">v2026.1.1</span></h2>
+            <p>Inline Studio cards, YouTube summaries with timestamps, live streaming, and faster local performance.</p>
         </div>
 
         <div class="changelog-stats-strip scroll-reveal fade-up">
