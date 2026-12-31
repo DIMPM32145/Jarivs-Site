@@ -598,7 +598,7 @@
                             </svg>
                             <div class="specimen-title-block">
                                 <span class="specimen-designation">J.A.R.V.I.S. CORE ENGINE</span>
-                                <span class="specimen-edition">COMMUNITY EDITION // v3.1.0 LIVE</span>
+                                <span class="specimen-edition">COMMUNITY EDITION // v2026.1.1 LIVE</span>
                             </div>
                         </div>
 
@@ -637,18 +637,18 @@
     <section class="changelog-section" id="changelog">
         <div class="section-header scroll-reveal fade-up">
             <div class="badge" style="margin-bottom: 14px;">RELEASE TIMELINE</div>
-            <h2>What's New in <span class="gradient-text">v3.1.0 Studio</span></h2>
+            <h2>What's New in <span class="gradient-text">v2026.1.1</span></h2>
             <p>A complete non-neon aesthetic overhaul, 60fps animation engine, instant 1-scan phone pairing, and everyday desktop superpowers.</p>
         </div>
 
         <div class="changelog-stats-strip scroll-reveal fade-up">
             <div class="cl-stat-item">
-                <span class="cl-stat-value">v3.1.0</span>
+                <span class="cl-stat-value">v2026.1.1</span>
                 <span class="cl-stat-label">Latest Release</span>
             </div>
             <div class="cl-stat-item">
-                <span class="cl-stat-value">20</span>
-                <span class="cl-stat-label">UIs Unified</span>
+                <span class="cl-stat-value">15</span>
+                <span class="cl-stat-label">Inline Studio Cards</span>
             </div>
             <div class="cl-stat-item">
                 <span class="cl-stat-value">0</span>
@@ -674,9 +674,74 @@
         </div>
 
         <div class="changelog-grid">
+            <article class="changelog-card scroll-3d" data-category="chat">
+                <div class="cl-card-header">
+                    <span class="release-badge latest">v2026.1.1</span>
+                    <span class="cl-card-tag">Chat UX</span>
+                </div>
+                <h3>YouTube Summarizer, Timestamp Q&amp;A &amp; Live Streaming</h3>
+                <ul>
+                    <li>Zero-API-key <strong>YouTube Summarizer</strong> (Innertube + <code>timedtext format="3"</code>) with <strong>0% → 100%</strong> full-video sampling and zero-disk-bloat in-RAM minute/topic Q&amp;A.</li>
+                    <li>New <strong>15th Studio Card</strong> with thumbnail, <strong>Watch / Save / Quiz Me</strong> buttons, and 6 clickable <code>[MM:SS]</code> chapter jump rows.</li>
+                    <li>Live token streaming for fast-path tool replies, clean single-bubble <strong>Regenerate</strong>, and rich <code>/export</code> Markdown including saved cards.</li>
+                </ul>
+            </article>
+
             <article class="changelog-card scroll-3d" data-category="ui">
                 <div class="cl-card-header">
-                    <span class="release-badge latest">v3.1.0</span>
+                    <span class="release-badge latest">v2026.1.1</span>
+                    <span class="cl-card-tag">UI Redesign</span>
+                </div>
+                <h3>Persistent Theme-Aware Cards, Dynamic Island &amp; 12 Fixes</h3>
+                <ul>
+                    <li>Saved inline Studio Cards now <strong>persist across restarts</strong> and dynamically match <strong>Obsidian</strong>, <strong>Warm Carbon</strong>, and <strong>Silver (Light)</strong>.</li>
+                    <li>Live interactive <strong>Media Card</strong> controls, cached <strong>4× supersampled Dynamic Island timer ring</strong> synced with chat timers, and <strong>100% Zero-Neon</strong> cleanup.</li>
+                    <li>Removed per-tick scroll lag + 60fps drag throttling, interruptible offline SAPI voice, typo-tolerant routing, and fixed the <code>$7</code> Bitcoin parsing bug.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="chat">
+                <div class="cl-card-header">
+                    <span class="release-badge">v2026.1.0</span>
+                    <span class="cl-card-tag">Chat UX</span>
+                </div>
+                <h3>14 Interactive Inline Studio Cards &amp; Runnable Markdown</h3>
+                <ul>
+                    <li>Live Open-Meteo <strong>Weather</strong> (24h Canvas curve, <code>°C | °F</code>, 5-day forecast), ticking <strong>Countdown Timer</strong>, <strong>Market Quotes</strong> (<code>1D | 7D | 1M</code> sparkline), and 3-tile <strong>OpenStreetMap</strong> cards inline.</li>
+                    <li>Plus <strong>PC Vitals</strong> (2s live refresh), <strong>Image Gallery &amp; Lightbox</strong>, <strong>Web Sources</strong>, <strong>Schedule</strong>, <strong>Wi-Fi</strong>, <strong>Media</strong>, <strong>Emails</strong>, <strong>Files</strong>, <strong>Calc</strong>, and <strong>Security</strong> cards.</li>
+                    <li>Full GFM tables, clickable links, syntax highlighting, and sandboxed <strong>▶ Run</strong> Python code blocks (5s timeout).</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="onboarding">
+                <div class="cl-card-header">
+                    <span class="release-badge">v2026.1.0</span>
+                    <span class="cl-card-tag">Onboarding &amp; AI</span>
+                </div>
+                <h3>Autonomous Screen &amp; Game Control + Acoustic Triggers</h3>
+                <ul>
+                    <li>Unified OpenAI Operator-style screen &amp; game agent inline in chat with local Ollama vision auto-detection, <strong>Turbo Game</strong> mode, mouse-takeover pause, and global <code>ESC</code> kill switch.</li>
+                    <li>Pure-NumPy <strong>Double-Clap Detector</strong> with adaptive noise floor, live RMS meter (<code>/clap</code>), and the default <em>"Daddy's Home (Back in Black)"</em> protocol.</li>
+                    <li><strong>~85% faster</strong> local conversational greetings and offline <strong>Windows SAPI TTS</strong> fallback.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="security">
+                <div class="cl-card-header">
+                    <span class="release-badge">v2026.1.0</span>
+                    <span class="cl-card-tag">Security &amp; Fixes</span>
+                </div>
+                <h3>Wi-Fi Device Mesh, Accelerated Search &amp; Resilience Hardening</h3>
+                <ul>
+                    <li>Zero-config LAN discovery &amp; circular Radar UI (<code>/wifi</code>) with native <strong>Wake-on-LAN</strong>, Kasa, Shelly, Roku, DLNA, and vault-secured SSH control.</li>
+                    <li>DuckDuckGo Lite HTML fallback, Wikipedia topic images, capped web research context (<strong>~70%+ reduction</strong>), and granular live tool activity labels.</li>
+                    <li><strong>100% singleton protection</strong> on all 8 modal windows, input/memory/match bounds, coalesced UI rendering, and deterministic Spotify &amp; Timer routing fixes.</li>
+                </ul>
+            </article>
+
+            <article class="changelog-card scroll-3d" data-category="ui">
+                <div class="cl-card-header">
+                    <span class="release-badge">v3.1.0</span>
                     <span class="cl-card-tag">UI Redesign</span>
                 </div>
                 <h3>Studio Design System &amp; Zero Neon</h3>
@@ -689,7 +754,7 @@
 
             <article class="changelog-card scroll-3d" data-category="mobile">
                 <div class="cl-card-header">
-                    <span class="release-badge latest">v3.1.0</span>
+                    <span class="release-badge">v3.1.0</span>
                     <span class="cl-card-tag">Mobile &amp; Speed</span>
                 </div>
                 <h3>Live LAN Rebind &amp; 1-Scan QR Pairing</h3>
@@ -909,6 +974,6 @@
     <!-- Main javascript logic -->
     <script src="app.js?v=3.2.0"></script>
     <!-- Three.js 3D Scroll-Driven Stark Lab Scene -->
-    <script type="module" src="studio3d.js?v=3.2.0"></script>
+    <script type="module" src="studio3d.js?v=2026.1.1"></script>
 </body>
 </html>
