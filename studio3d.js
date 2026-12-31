@@ -19,7 +19,10 @@
  * Strictly zero neon. Graceful fallback to 2D #cortex-canvas if WebGL/motion unavailable.
  */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 (function initStark3DLab() {
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,8 +57,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
     scene.background = new THREE.Color(0x0a0b0e);
     scene.fog = new THREE.FogExp2(0x0a0b0e, 0.024);
 
-    const camera = new THREE.PerspectiveCamera(46, getWidth() / getHeight(), 0.1, 120);
+    const camera = new THREE.PerspectiveCamera(45, getWidth() / getHeight(), 0.1, 120);
     camera.position.set(0, 1.95, 11.4);
+
+    // ── Post-Processing Optical Bloom (subtle, warm cinema lens glow) ────────
+    let composer = null;
+    try {
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(getWidth(), getHeight()),
+            0.36, // subtle physical glow — zero neon blowout
+            0.55,
+            0.74
+        );
+        composer.addPass(bloomPass);
+    } catch (_bloomErr) {
+        composer = null;
+    }
 
     // ── Procedural Studio IBL Environment Map (PMREMGenerator) ───────────────
     try {
@@ -305,6 +324,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
     const floorUniforms = {
         uTime: { value: 0 },
         uCoreGlow: { value: 1.0 },
+        uPulseR: { value: 0.0 },
+        uPulseAlpha: { value: 0.0 },
     };
 
     const floorShaderMat = new THREE.ShaderMaterial({
@@ -321,6 +342,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         fragmentShader: `
             uniform float uTime;
             uniform float uCoreGlow;
+            uniform float uPulseR;
+            uniform float uPulseAlpha;
             varying vec3 vWorldPos;
 
             float gridLine(vec2 p, float spacing, float width) {
@@ -357,6 +380,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
                 float scanR = mod(uTime * 1.45, 18.0);
                 float scan = smoothstep(0.45, 0.0, abs(dist - scanR)) * smoothstep(18.0, 2.0, scanR);
                 base += vec3(0.77, 0.64, 0.49) * scan * 0.24;
+
+                // Interactive shockwave pulse on CTA hover / pipeline click / Deploy lock
+                float shock = smoothstep(0.85, 0.0, abs(dist - uPulseR)) * uPulseAlpha;
+                base += vec3(0.92, 0.78, 0.56) * shock * 0.9;
 
                 // Soft fade to room fog color at outer perimeter
                 float fade = smoothstep(26.0, 10.5, dist);
@@ -738,6 +765,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
 
     const edgeCoords = [];
     const edgeColors = [];
+    const edgePairs = [];
     const cGold = new THREE.Color(0xc5a47e);
     const cSlate = new THREE.Color(0x6b93d6);
     for (let i = 0; i < nodeCount; i++) {
@@ -745,6 +773,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
             const d = nodes[i].distanceTo(nodes[j]);
             if (d < 1.55) {
                 edgeCoords.push(nodes[i].x, nodes[i].y, nodes[i].z, nodes[j].x, nodes[j].y, nodes[j].z);
+                edgePairs.push([nodes[i], nodes[j]]);
                 const c = (i + j) % 3 === 0 ? cGold : cSlate;
                 edgeColors.push(c.r, c.g, c.b, c.r, c.g, c.b);
             }
@@ -764,6 +793,23 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         })
     );
     coreGroup.add(synapticWeb);
+
+    // 18 traveling synaptic data-packet spheres gliding along neural edges
+    const packets = [];
+    const packetGeo = new THREE.SphereGeometry(0.032, 8, 8);
+    if (edgePairs.length > 0) {
+        const packetCount = Math.min(18, edgePairs.length);
+        for (let i = 0; i < packetCount; i++) {
+            const pair = edgePairs[Math.floor((i / packetCount) * edgePairs.length)];
+            const pm = new THREE.Mesh(
+                packetGeo,
+                new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xe8d0ad : 0x8cb0eb })
+            );
+            pm.userData = { a: pair[0], b: pair[1], t: Math.random(), speed: 0.28 + Math.random() * 0.45 };
+            synapticWeb.add(pm);
+            packets.push(pm);
+        }
+    }
 
     // Bokeh synaptic orbital cloud (900 soft circular sprites)
     const neuralCount = 900;
@@ -965,6 +1011,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         cg.rotation.y = spec.rotY;
 
         const tex = createConsoleTexture(spec.tag, spec.title, spec.lines, spec.accent, spec.draw);
+        tex.userData = { spec, drawCanvas: tex.image };
         const screenMat = new THREE.MeshBasicMaterial({
             map: tex,
             transparent: true,
@@ -1005,10 +1052,52 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
             cg.add(p);
         });
 
-        cg.userData = { baseY: spec.pos[1], screenMat, frameMat, pinMat };
+        cg.userData = { baseY: spec.pos[1], screenMat, frameMat, pinMat, title: spec.title, tex, accent: spec.accent };
         coreGroup.add(cg);
         holoConsoles.push(cg);
     });
+
+    function redrawDynamicConsole(cg, elapsed) {
+        const c = cg.userData.tex.image;
+        if (!c) return;
+        const g = c.getContext('2d');
+        const x = 548, y = 160, w = 424, h = 356, acc = cg.userData.accent;
+        g.fillStyle = 'rgba(10, 12, 17, 0.96)';
+        g.fillRect(x + 2, y + 2, w - 4, h - 4);
+        if (cg.userData.title === 'WI-FI MESH & CUA') {
+            const cx = x + w / 2;
+            const cy = y + h / 2;
+            [46, 92, 136].forEach((r) => {
+                g.strokeStyle = 'rgba(107,147,214,0.32)';
+                g.lineWidth = 2;
+                g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+            });
+            const a = elapsed * 1.15;
+            g.fillStyle = 'rgba(107,147,214,0.22)';
+            g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, 136, a - 0.65, a); g.closePath(); g.fill();
+            [[45, -55], [-68, 22], [88, 48], [-32, -98]].forEach(([dx, dy], i) => {
+                const p = 5 + 3 * Math.abs(Math.sin(elapsed * 2.2 + i * 1.7));
+                g.fillStyle = i % 2 === 0 ? '#C5A47E' : acc;
+                g.beginPath(); g.arc(cx + dx, cy + dy, p, 0, Math.PI * 2); g.fill();
+            });
+            cg.userData.tex.needsUpdate = true;
+        } else if (cg.userData.title === 'YOUTUBE & MEDIA') {
+            for (let i = 0; i < 6; i++) {
+                const by = y + 42 + i * 34;
+                g.fillStyle = 'rgba(197,164,126,0.18)';
+                g.fillRect(x + 32, by, w - 64, 18);
+                const prog = 0.35 + ((i * 19) % 55) / 100;
+                g.fillStyle = i % 2 === 0 ? acc : '#6B93D6';
+                g.fillRect(x + 32, by, (w - 64) * prog, 18);
+            }
+            for (let i = 0; i < 16; i++) {
+                const bh = 18 + Math.abs(Math.sin(elapsed * 3.1 + i * 0.68)) * 68;
+                g.fillStyle = i % 3 === 0 ? acc : 'rgba(236,238,242,0.52)';
+                g.fillRect(x + 36 + i * 22, y + h - 28 - bh, 10, bh);
+            }
+            cg.userData.tex.needsUpdate = true;
+        }
+    }
 
     // ── 7. 4-Chapter Cinematic Scroll Camera Spline ──────────────────────────
     const camCurve = new THREE.CatmullRomCurve3([
@@ -1020,9 +1109,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         new THREE.Vector3(0.0, -0.35, 8.8),  // 04 DEPLOY — heroic low-angle lock-in
     ]);
 
+    // Offset initial look target slightly left so the real 3D core frames the right side of Hero
     const lookCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.0, 0.55, 0.0),
-        new THREE.Vector3(0.0, 0.62, 0.0),
+        new THREE.Vector3(-1.55, 0.55, 0.0),
+        new THREE.Vector3(-0.35, 0.6, 0.0),
         new THREE.Vector3(0.0, 0.65, 0.0),
         new THREE.Vector3(0.0, 0.58, 0.0),
         new THREE.Vector3(0.0, 0.48, 0.0),
@@ -1061,6 +1151,27 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        if (composer) composer.setSize(w, h);
+    });
+
+    // Interactive champagne-gold shockwave pulse helper
+    let shockwaveActive = false;
+    let shockwaveR = 0.0;
+    let shockwaveAlpha = 0.0;
+    let deployLocked = false;
+    let lastConsoleTick = 0;
+
+    function triggerShockwave(strength = 1.0) {
+        shockwaveActive = true;
+        shockwaveR = 0.6;
+        shockwaveAlpha = Math.min(1.0, strength);
+    }
+
+    document.querySelectorAll('.btn-glowing').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => triggerShockwave(0.9));
+    });
+    document.querySelectorAll('.pipeline-node').forEach((node) => {
+        node.addEventListener('click', () => triggerShockwave(0.75));
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -1104,15 +1215,52 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
         );
         camera.lookAt(tmpLook);
 
+        // Cinema dynamic FOV breathing (45° Hero -> 53° Dive -> 43° Deploy Lock)
+        const targetFov = 45 + Math.sin(smoothScroll * Math.PI) * 8 - Math.pow(smoothScroll, 2) * 2.5;
+        if (Math.abs(camera.fov - targetFov) > 0.04) {
+            camera.fov += (targetFov - camera.fov) * 0.08;
+            camera.updateProjectionMatrix();
+        }
+        // Subtle cinema camera banking roll during orbital turns
+        const bankAngle = Math.max(-0.045, Math.min(0.045, -tmpPos.x * 0.0085 - smoothMouseX * 0.012));
+        camera.rotation.z += bankAngle;
+
         const explodeBell = Math.sin(Math.min(1, Math.max(0, (smoothScroll - 0.1) / 0.72)) * Math.PI);
         floorUniforms.uCoreGlow.value = 0.85 + 0.35 * Math.sin(elapsed * 1.4) + explodeBell * 0.35;
 
+        // Fire magnetic lock shockwave once on entering Deploy chapter
+        if (smoothScroll > 0.82 && !deployLocked) {
+            deployLocked = true;
+            triggerShockwave(0.85);
+        } else if (smoothScroll < 0.74) {
+            deployLocked = false;
+        }
+        if (shockwaveActive) {
+            shockwaveR += 0.28;
+            shockwaveAlpha *= 0.94;
+            floorUniforms.uPulseR.value = shockwaveR;
+            floorUniforms.uPulseAlpha.value = shockwaveAlpha;
+            if (shockwaveAlpha < 0.015 || shockwaveR > 22) {
+                shockwaveActive = false;
+                floorUniforms.uPulseAlpha.value = 0.0;
+            }
+        }
+
+        // Apple-style mechanical exploded-view ring separation along Z
         rings.forEach((ring) => {
             const { speed, idx } = ring.userData;
             ring.rotation.x += speed[0] * 0.0075;
             ring.rotation.y += speed[1] * 0.0075;
             ring.rotation.z += speed[2] * 0.0075;
             ring.scale.setScalar(1 + explodeBell * (0.12 + idx * 0.085));
+            ring.position.z = (idx - 1.5) * explodeBell * 0.85;
+        });
+
+        // Animate traveling synaptic data packets along neural edges
+        packets.forEach((pm) => {
+            const d = pm.userData;
+            d.t = (d.t + d.speed * 0.014) % 1.0;
+            pm.position.lerpVectors(d.a, d.b, d.t);
         });
 
         tickGroup.rotation.z = elapsed * 0.08;
@@ -1149,6 +1297,16 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
             cg.position.y = cg.userData.baseY + Math.sin(elapsed * 1.05 + i * 1.4) * 0.12;
         });
 
+        // Throttled ~12fps live animations on Wi-Fi radar & YouTube EQ consoles
+        if (panelAlpha > 0.05 && elapsed - lastConsoleTick > 0.08) {
+            lastConsoleTick = elapsed;
+            holoConsoles.forEach((cg) => {
+                if (cg.userData.title === 'WI-FI MESH & CUA' || cg.userData.title === 'YOUTUBE & MEDIA') {
+                    redrawDynamicConsole(cg, elapsed);
+                }
+            });
+        }
+
         const activeChapter =
             smoothScroll < 0.25 ? 0 :
             smoothScroll < 0.52 ? 1 :
@@ -1160,7 +1318,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
             camZLabel.textContent = `Z ${camera.position.z.toFixed(1)}M`;
         }
 
-        renderer.render(scene, camera);
+        if (composer) {
+            composer.render();
+        } else {
+            renderer.render(scene, camera);
+        }
     }
 
     animate();

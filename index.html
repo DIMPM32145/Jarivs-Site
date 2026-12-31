@@ -973,7 +973,16 @@
 
     <!-- Main javascript logic -->
     <script src="app.js?v=3.2.0"></script>
+    <!-- Three.js Import Map (for EffectComposer & UnrealBloomPass) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+    }
+    </script>
     <!-- Three.js 3D Scroll-Driven Stark Lab Scene -->
-    <script type="module" src="studio3d.js?v=2026.1.2"></script>
+    <script type="module" src="studio3d.js?v=2026.1.3"></script>
 </body>
 </html>
