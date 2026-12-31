@@ -52,10 +52,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
     // ── Scene & Atmospheric Fog ──────────────────────────────────────────────
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0a0b0e);
-    scene.fog = new THREE.FogExp2(0x0a0b0e, 0.036);
+    scene.fog = new THREE.FogExp2(0x0a0b0e, 0.024);
 
-    const camera = new THREE.PerspectiveCamera(44, getWidth() / getHeight(), 0.1, 120);
-    camera.position.set(0, 2.35, 14.8);
+    const camera = new THREE.PerspectiveCamera(46, getWidth() / getHeight(), 0.1, 120);
+    camera.position.set(0, 1.95, 11.4);
 
     // ── Procedural Studio IBL Environment Map (PMREMGenerator) ───────────────
     try {
@@ -105,19 +105,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
     const hemiLight = new THREE.HemisphereLight(0x6b93d6, 0x0f1117, 0.65);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.PointLight(0xd9be98, 56, 40, 1.35);
+    const keyLight = new THREE.PointLight(0xd9be98, 72, 46, 1.3);
     keyLight.position.set(7.5, 8.2, 6.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x6b93d6, 48, 38, 1.35);
+    const rimLight = new THREE.PointLight(0x6b93d6, 62, 42, 1.3);
     rimLight.position.set(-8.5, 4.0, -5.8);
     scene.add(rimLight);
 
-    const backLight = new THREE.PointLight(0x8a9bb8, 22, 30, 1.5);
+    const backLight = new THREE.PointLight(0x8a9bb8, 30, 34, 1.4);
     backLight.position.set(0, 6.5, -11);
     scene.add(backLight);
 
-    const coreLight = new THREE.PointLight(0xe6cfb0, 28, 22, 1.45);
+    const coreLight = new THREE.PointLight(0xe6cfb0, 38, 26, 1.4);
     coreLight.position.set(0, 0.65, 0);
     scene.add(coreLight);
 
@@ -374,7 +374,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
 
     // ── 2. 10 Multi-Part Fluted Obsidian & Titanium Columns ──────────────────
     const colCount = 10;
-    const colRadius = 13.6;
+    const colRadius = 15.2;
 
     const plinthGeo = new THREE.BoxGeometry(1.55, 0.72, 1.85);
     const shaftGeo = new THREE.BoxGeometry(0.96, 11.4, 1.25);
@@ -384,7 +384,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
     const capitalGeo = new THREE.BoxGeometry(1.55, 0.65, 1.95);
 
     for (let i = 0; i < colCount; i++) {
-        const angle = (i / colCount) * Math.PI * 2 + Math.PI / colCount;
+        // Phase 0 so +Z (0.5*PI) is a wide-open symmetrical archway facing the camera
+        const angle = (i / colCount) * Math.PI * 2;
         const cg = new THREE.Group();
         cg.position.set(Math.cos(angle) * colRadius, -3.45, Math.sin(angle) * colRadius);
         cg.lookAt(0, -3.45, 0);
@@ -1011,12 +1012,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
 
     // ── 7. 4-Chapter Cinematic Scroll Camera Spline ──────────────────────────
     const camCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.0, 2.35, 14.8),  // 01 LAB — wide establishing architectural shot
-        new THREE.Vector3(1.4, 1.45, 10.2),  // gliding between fluted columns
-        new THREE.Vector3(0.0, 0.85, 4.45),  // 02 CORE — close-up into expanding machined gimbals
-        new THREE.Vector3(5.45, 1.45, 3.0),  // 03 CORTEX — dramatic orbital sweep right
-        new THREE.Vector3(-4.9, 0.95, 3.95), // orbital sweep left past framed consoles
-        new THREE.Vector3(0.0, -0.35, 9.6),  // 04 DEPLOY — heroic low-angle lock-in
+        new THREE.Vector3(0.0, 1.95, 11.4),  // 01 LAB — wide establishing shot inside archway
+        new THREE.Vector3(1.5, 1.35, 8.4),   // gliding down gallery toward core
+        new THREE.Vector3(0.0, 0.82, 4.35),  // 02 CORE — close-up into expanding machined gimbals
+        new THREE.Vector3(5.35, 1.4, 2.9),   // 03 CORTEX — dramatic orbital sweep right
+        new THREE.Vector3(-4.8, 0.9, 3.85),  // orbital sweep left past framed consoles
+        new THREE.Vector3(0.0, -0.35, 8.8),  // 04 DEPLOY — heroic low-angle lock-in
     ]);
 
     const lookCurve = new THREE.CatmullRomCurve3([
